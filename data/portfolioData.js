@@ -1,19 +1,33 @@
 /**
- * portfolioData.js — Configuración global de NEXUS STUDIO:
+ * portfolioData.js — Configuración global de WENBYA:
  * paquetes, addons, planes de mantenimiento, comparativa, métricas y proyectos.
  */
 
 // ───────────────────────── Marca y contacto ─────────────────────────
 
-export const AGENCY_NAME = 'NEXUS STUDIO';
+export const AGENCY_NAME = 'WENBYA';
 export const AGENCY_TAGLINE = 'Diseño y desarrollo de páginas web';
 
 // Nota: `data/portfolioData.js` se importa también desde componentes de cliente,
 // por eso solo se leen variables NEXT_PUBLIC_* (se incrustan en el build).
 // El servidor usa CONTACT_EMAIL / RESEND_API_KEY en app/api/contact/route.js.
-export const WHATSAPP_PHONE = process.env.NEXT_PUBLIC_WHATSAPP_PHONE || '51900000000';
-export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'hola@nexusstudio.dev';
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://nexus-studio.vercel.app';
+export const WHATSAPP_PHONE = process.env.NEXT_PUBLIC_WHATSAPP_PHONE || '966766495';
+export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'elvissebas39@gmail.com';
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://wenbya.com';
+
+/** Número en formato legible para Perú: +51 966 766 495 */
+export const WHATSAPP_DISPLAY = '+51 966 766 495';
+
+/** Normaliza el número a formato wa.me (solo dígitos, con código país 51). */
+export function normalizeWhatsAppPhone(raw) {
+  const digits = String(raw || '').replace(/\D/g, '');
+  if (!digits) return '966766495';
+  // Si viene el celular local de 9 dígitos (ej. 923099781), se antepone el 51 de Perú.
+  if (digits.length === 9) return '51' + digits;
+  // Si viene con 00 o + antepuesto, se limpia.
+  if (digits.startsWith('0051') && digits.length > 12) return digits.slice(2);
+  return digits;
+}
 
 /** Formatea un número como moneda en soles peruanos. */
 export const money = (value) =>
@@ -21,7 +35,63 @@ export const money = (value) =>
 
 /** Helper oficial para armar un link de WhatsApp con mensaje prellenado. */
 export function getWhatsAppLink(message) {
-  return 'https://wa.me/' + WHATSAPP_PHONE + '?text=' + encodeURIComponent(message);
+  return 'https://wa.me/' + normalizeWhatsAppPhone(WHATSAPP_PHONE) + '?text=' + encodeURIComponent(message);
+}
+
+/** Texto base para saber a qué número llamar si wa.me falla. */
+export function getWhatsAppNumber() {
+  return normalizeWhatsAppPhone(WHATSAPP_PHONE);
+}
+
+/** Mensaje detallado del botón flotante: indica paquetes y precios "desde". */
+export function getFloatingWhatsAppMessage() {
+  return [
+    'Hola, WENBYA 👋 Quiero cotizar una página web.',
+    '',
+    'Vi estos paquetes en su web:',
+    ...packages.map((p) => `• ${p.name}: desde ${money(p.price)} (entrega: ${p.delivery})`),
+    '',
+    '¿Me ayudas con una cotización? Gracias.',
+  ].join('\n');
+}
+
+/** Arma el mensaje detallado de cotización usado por el formulario y el mailto. */
+export function buildQuoteMessage({ name, email, phone, pkg, addonIds, message }) {
+  const list = Array.isArray(addonIds) ? addonIds : [];
+  const visible = pkg?.id ? getVisibleAddons(pkg.id) : addons;
+  const selectedAddons = list
+    .map((id) => visible.find((a) => a.id === id))
+    .filter(Boolean);
+  const addonsTotal = selectedAddons.reduce((acc, a) => acc + (a.price || 0), 0);
+  const total = (pkg?.price || 0) + addonsTotal;
+  const lines = [
+    'Hola, WENBYA 👋 Quiero cotizar mi página web.',
+    '',
+    '— Datos de contacto —',
+    `• Nombre: ${name || '—'}`,
+    `• Correo: ${email || '—'}`,
+    `• Teléfono / WhatsApp: ${phone || '—'}`,
+    '',
+    '— Paquete elegido —',
+    `• ${pkg?.name || '—'}: desde ${money(pkg?.price || 0)}`,
+  ];
+  if (pkg?.delivery) lines.push(`• Tiempo de entrega: ${pkg.delivery}`);
+  if (pkg?.demo?.label) lines.push(`• Demo de referencia: ${pkg.demo.label} (${pkg.demo.href})`);
+  lines.push('');
+  lines.push('— Extras seleccionados —');
+  if (selectedAddons.length === 0) {
+    lines.push('• Ninguno');
+  } else {
+    selectedAddons.forEach((a) => lines.push(`• ${a.name} (+${money(a.price)})`));
+  }
+  lines.push('');
+  lines.push(`TOTAL ESTIMADO: ${money(total)}`);
+  lines.push('');
+  lines.push('— Detalle del proyecto —');
+  lines.push(message?.trim() ? message.trim() : '—');
+  lines.push('');
+  lines.push('Quedo atento(a) a su respuesta. ¡Gracias!');
+  return { text: lines.join('\n'), total };
 }
 
 // ─────────────────────────── Hero / métricas ───────────────────────────
@@ -40,20 +110,22 @@ export const packages = [
     id: 'informativa',
     name: 'Web Informativa',
     demo: { label: 'Estudio Morada', href: 'https://morada-estudio.vercel.app/' },
-    price: 499,
+    price: 399,
     oldPrice: 1490,
     tag: 'Ideal para presentar tu negocio',
-    delivery: '7 días',
+    delivery: '9 días',
     description:
       'Sitio de presentación de tu marca: quiénes somos, servicios, galería de trabajos y formulario de contacto. Demo real: Estudio Morada.',
     accent: 'indigo',
     features: [
       'Diseño premium a medida (1 a 3 secciones o páginas)',
       'Responsive: móvil, tablet y desktop',
+      'Dominio + hosting por 1 año incluidos',
+      'SEO inicial incluido (títulos, sitemap y velocidad)',
+      'Redacción base incluida (copywriting esencial)',
       'Presentación, servicios y galería con tus fotos',
       'Reseñas de clientes y datos de ubicación',
       'Formulario de contacto + botón de WhatsApp',
-      'SEO técnico y velocidad optimizada',
       'Analytics y 30 días de soporte post-entrega',
     ],
   },
@@ -61,7 +133,7 @@ export const packages = [
     id: 'catalogo',
     name: 'Catálogo Digital',
     demo: { label: 'Lumbre', href: 'https://lumbre-catalogo.vercel.app/' },
-    price: 699,
+    price: 599,
     oldPrice: 2890,
     tag: 'El más elegido',
     delivery: '15 a 20 días',
@@ -71,11 +143,14 @@ export const packages = [
     isPopular: true,
     features: [
       'Catálogo con filtros por categoría y precio',
+      'Dominio + hosting por 1 año incluidos',
+      'SEO inicial incluido (categorías y productos)',
+      'Redacción base incluida (descripciones modelo)',
       'Ficha de producto con variantes y colores',
       'Cotización masiva (varios productos en un solo pedido)',
       'Pedido enviado directo a tu WhatsApp',
+      'Pasarela Yape/tarjeta opcional como extra (+S/ 60)',
       'Buscador, secciones y contenido editable',
-      'SEO técnico + optimización on-page',
       'Capacitación y 60 días de soporte',
     ],
   },
@@ -83,7 +158,7 @@ export const packages = [
     id: 'tienda',
     name: 'Tienda Online',
     demo: { label: 'CUMBRE Tostaduría', href: 'https://cumbretostaduria.vercel.app/' },
-    price: 999,
+    price: 799,
     oldPrice: 4990,
     tag: 'Vende 24/7',
     delivery: '30 a 45 días',
@@ -92,9 +167,13 @@ export const packages = [
     accent: 'indigo',
     features: [
       'Catálogo de productos ilimitado',
+      'Dominio + hosting por 1 año incluidos',
+      'SEO inicial incluido (productos y checkout)',
+      'Redacción base incluida (fichas y políticas)',
       'Carrito persistente + checkout completo',
+      'Pasarela Yape/tarjeta incluida (sin costo extra)',
       'Cupones de descuento y cálculo de envíos',
-      'Pedidos por WhatsApp (pasarela de pagos opcional)',
+      'Pedidos por WhatsApp + email',
       'Gestión de stock e inventario',
       'Panel de administración de pedidos',
       'Filtros, buscador y sección "Mi Cuenta"',
@@ -106,35 +185,42 @@ export const packages = [
 // ─────────────────────────────── Addons ───────────────────────────────
 
 export const addons = [
-  { id: 'copywriting', name: 'Copywriting profesional', price: 35, desc: 'Textos que convierten visitantes en clientes.' },
-  { id: 'seo', name: 'Pack SEO inicial', price: 55, desc: 'Palabras clave, sitemap y optimización on-page.' },
-  { id: 'blog', name: 'Blog integrado', price: 75, desc: 'Publica artículos y atrae tráfico orgánico.' },
-  { id: 'whatsapp-api', name: 'WhatsApp Business API', price: 25, desc: 'Botones de cotización y compra directa.' },
-  { id: 'crm', name: 'CRM / formularios avanzados', price: 45, desc: 'Captura y organiza leads automáticamente.' },
-  { id: 'fotografia', name: 'Sesión fotográfica de producto', price: 95, desc: 'Fotos profesionales para tu catálogo.' },
-  { id: 'pagos', name: 'Pasarela de pagos', price: 60, desc: 'Cobros con tarjeta, Yape y transferencias.' },
-  { id: 'mant-3m', name: 'Mantenimiento mensual (×3 meses)', price: 30, desc: 'Actualizaciones, backups y reportes.' },
+  { id: 'paginas-extra', name: 'Páginas o secciones extra (×3)', price: 59, desc: 'Amplía tu web con 3 secciones o 2 páginas internas con el mismo diseño premium.' },
+  { id: 'reservas', name: 'Reservas / citas por WhatsApp', price: 49, desc: 'Calendario, horarios y confirmación automática por WhatsApp. Ideal servicios.' },
+  { id: 'google-negocio', name: 'Google Business + reseñas', price: 25, desc: 'Perfil verificado, mapa, reseñas visibles y botones llamar / WhatsApp.' },
+  { id: 'social-pixel', name: 'Instagram + TikTok + píxel', price: 29, desc: 'Feed integrado y píxel de Meta/TikTok para medir tus campañas.' },
+  { id: 'branding', name: 'Logo express + identidad', price: 69, desc: 'Logotipo, paleta, tipografías y mini-manual de marca.' },
+  { id: 'idioma-en', name: 'Versión en inglés', price: 89, desc: 'Duplicamos tu web en inglés con selector de idioma y SEO básico.' },
+  { id: 'crm', name: 'CRM / formularios avanzados', price: 35, desc: 'Captura y organiza leads automáticamente.' },
+  // Solo se cobra en Catálogo: en Tienda Online la pasarela ya viene incluida.
+  { id: 'pagos', name: 'Pasarela de pagos (Yape / tarjeta)', price: 49, desc: 'Activa cobros online en tu catálogo. En Tienda Online ya viene incluida.', onlyFor: ['catalogo'] },
+  { id: 'mant-3m', name: 'Mantenimiento ×3 meses (Básico)', price: 99, desc: '3 meses de updates, backups y soporte con precio de lanzamiento.' },
 ];
+
+/** Extras visibles según el paquete (ej. pasarela solo en catálogo). */
+export function getVisibleAddons(pkgId) {
+  return addons.filter((a) => !a.onlyFor || a.onlyFor.includes(pkgId));
+}
 
 // ─────────────────────── Planes de mantenimiento ───────────────────────
 
 export const maintenancePlans = [
   {
     name: 'Básico',
-    price: 99,
+    price: 50,
     desc: 'Protección esencial para tu web',
     features: ['Backups semanales', 'Actualizaciones de seguridad', 'Monitoreo de uptime', 'Soporte por correo'],
   },
   {
     name: 'Pro',
-    price: 199,
+    price: 100,
     desc: 'Mantenimiento proactivo trimestral',
     isPopular: true,
     features: ['Todo lo de Básico', 'Actualizaciones de contenido', 'Informes de tráfico/SEO', 'Soporte prioritario WhatsApp', 'Ajustes menores (hasta 2 h/mes)'],
   },
   {
     name: 'Premium',
-    price: 349,
+    price: 150,
     desc: 'El sitio crece contigo',
     features: ['Todo lo de Pro', 'Optimización de conversión', 'Redacción + SEO mensual', 'Horas extra de desarrollo', 'Respuesta en menos de 2 h'],
   },

@@ -1,4 +1,4 @@
-# NEXUS STUDIO — Portafolio web
+# WENBYA — Portafolio web
 
 Sitio de una sola página (Next.js 14 + App Router + Tailwind CSS) con portafolio de demos
 reales, paquetes de precios, proceso de trabajo, planes de mantenimiento y cotizador
@@ -32,14 +32,14 @@ Copia `.env.example` a `.env.local` y ajusta:
 
 | Variable | Ámbito | Descripción |
 | --- | --- | --- |
-| `NEXT_PUBLIC_WHATSAPP_PHONE` | Cliente + servidor | WhatsApp internacional sin `+` (ej. `51987654321`). **La usan los botones del navegador**, por eso es `NEXT_PUBLIC_`. |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | Cliente + servidor | Correo mostrado en el sitio. |
+| `NEXT_PUBLIC_WHATSAPP_PHONE` | Cliente + servidor | WhatsApp internacional sin `+` (ej. `966766495`). **La usan los botones del navegador**, por eso es `NEXT_PUBLIC_`. |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Cliente + servidor | Correo mostrado en el sitio (`elvissebas39@gmail.com`). |
 | `NEXT_PUBLIC_SITE_URL` | Cliente + servidor | URL pública (metadata/Open Graph). |
-| `CONTACT_EMAIL` | Solo servidor | Destino de las notificaciones de `/api/contact`. |
+| `CONTACT_EMAIL` | Solo servidor | Destino de las notificaciones de `/api/contact` (`elvissebas39@gmail.com`). |
 | `RESEND_API_KEY` | Solo servidor | (Opcional) envío real de correos con Resend. |
 
-> ️ Si no defines `NEXT_PUBLIC_WHATSAPP_PHONE`, los botones usan el placeholder
-> `51900000000`. Defínela antes de publicar.
+> Si no defines `NEXT_PUBLIC_WHATSAPP_PHONE`, los botones usan por defecto
+> `966766495` (+51 966 766 495). Defínela antes de publicar.
 
 ## Despliegue
 
