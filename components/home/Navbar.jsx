@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { AnimatePresence, motion, useMotionValue, useSpring } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 
@@ -89,15 +90,17 @@ export default function Navbar() {
         <Link
           href="#inicio"
           onClick={() => closeMenu('#inicio')}
-          className="group flex items-center gap-2.5"
+          className="group flex items-center"
           aria-label="WENBYA, ir al inicio"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-cobalt text-sm font-black text-black">
-            W
-          </span>
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-ink">
-            WENBYA<span className="text-cobalt">®</span>
-          </span>
+          <Image
+            src="/brand/wenbya-logo.png"
+            alt=""
+            width={736}
+            height={152}
+            priority
+            className="h-7 w-[8.5rem] object-contain sm:h-8 sm:w-[9.5rem]"
+          />
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex" aria-label="Navegación principal">

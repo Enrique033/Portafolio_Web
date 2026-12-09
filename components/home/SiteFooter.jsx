@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowUpRight, Mail, Phone } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/shared/WhatsAppFloating';
 import {
@@ -84,10 +85,13 @@ export default function SiteFooter() {
 
         <div className="flex flex-col gap-5 pt-7 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-[clamp(3rem,12vw,10rem)] font-extrabold leading-[0.8] tracking-[-0.09em] text-ink">
-              {AGENCY_NAME}
-              <span className="text-cobalt">.</span>
-            </p>
+            <Image
+              src="/brand/wenbya-logo.png"
+              alt={AGENCY_NAME}
+              width={736}
+              height={152}
+              className="h-auto w-full max-w-[24rem]"
+            />
             <p className="mt-4 text-[9px] uppercase tracking-[0.16em] text-slate">
               © {YEAR} {AGENCY_NAME} · Lima, Perú
             </p>
