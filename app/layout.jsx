@@ -1,10 +1,17 @@
-import { Inter } from 'next/font/google';
+import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 
 const inter = Inter({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-inter',
+});
+
+const pjs = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700', '800'],
+  variable: '--font-pjs',
+  display: 'swap',
 });
 
 // URL pública del sitio (configurable en Vercel; fallback de marca).
@@ -77,7 +84,7 @@ export default function RootLayout({ children }) {
         <meta name="geo.placename" content="Lima" />
         <meta name="business.region" content="PE" />
       </head>
-      <body className={`${inter.variable} font-sans bg-smoke text-ink antialiased`}>
+      <body className={`${pjs.variable} ${inter.variable} font-sans bg-ivory text-ink antialiased`}>
         {children}
       </body>
     </html>

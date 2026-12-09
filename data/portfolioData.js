@@ -394,25 +394,6 @@ export const soporteTIServices = [
     ],
     note: 'No se ofrecen activadores ilegales, claves no autorizadas ni métodos para eludir licencias.',
   },
-  {
-    id: 'asistencia-remota',
-    name: 'Asistencia remota de software',
-    icon: 'Settings2',
-    price: 35,
-    priceLabel: 'Desde S/35',
-    description:
-      'Orientación y asistencia remota para resolver problemas de software en Windows: instalación de programas, errores de configuración y aplicaciones que no funcionan correctamente.',
-    benefit:
-      'Recibe ayuda sin salir de casa ni llevar tu equipo a ningún lado.',
-    details: [
-      'Problemas al instalar o ejecutar programas',
-      'Errores de configuración de software',
-      'Aplicaciones que no funcionan correctamente',
-      'Problemas generales de software en Windows',
-      'Configuración básica de aplicaciones',
-    ],
-    note: 'Si el trabajo requiere tiempo adicional, se evalúa y cotiza previamente.',
-  },
 ];
 
 // ───────────────────── Soluciones Tecnológicas ─────────────────────

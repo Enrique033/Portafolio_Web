@@ -12,43 +12,36 @@ const TABS = [
   { id: 'soporte', label: 'Soporte TI Remoto' },
 ];
 
-export default function ServicesTabs() {
+export default function ServicesTabs({ onSelectService }) {
   const [activeTab, setActiveTab] = useState('web');
 
   const selectService = (service) => {
     setActiveTab('web');
-    setTimeout(() => {
-      const el = document.getElementById('contacto');
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-      const select = document.getElementById('contact-service-select');
-      if (select) select.value = service;
-      const name = document.getElementById('contact-name');
-      if (name) name.focus();
-    }, 300);
+    if (onSelectService) onSelectService(service);
   };
 
   return (
-    <section id="servicios" className="py-24 border-t border-border bg-smoke">
+    <section id="servicios" className="py-24 border-t border-line bg-ivory">
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-12 flex items-center justify-between">
+        <div className="mb-14 flex items-center justify-between">
           <div>
             <h2 className="text-3xl font-extrabold tracking-tight text-ink">
               Servicios
             </h2>
-            <p className="mt-3 text-sm text-slate">
+            <p className="mt-4 text-sm text-slate leading-relaxed">
               Elige la solución que tu negocio necesita.
             </p>
           </div>
         </div>
 
-        {/* Pestañas */}
-        <div className="flex items-center gap-1 border-b border-border mb-14">
+        {/* Pestañas - sin badges */}
+        <div className="flex items-center gap-1 border-b border-line mb-16">
           {TABS.map((tab) => (
             <button
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
-              className={`-mb-px border-b-2 py-4 px-0 text-sm font-medium transition-colors ${
+              className={`-mb-px border-b-2 py-5 px-0 text-xs font-bold uppercase tracking-widest transition-colors ${
                 activeTab === tab.id
                   ? 'border-cobalt text-cobalt'
                   : 'border-transparent text-slate hover:text-cobalt'
@@ -59,29 +52,25 @@ export default function ServicesTabs() {
           ))}
         </div>
 
-        {/* Contenido de pestañas */}
         <div>
+          {/* PESTAÑA 1: Desarrollo Web */}
           {activeTab === 'web' && (
-            <div className="grid gap-8 lg:grid-cols-3">
+            <div className="grid gap-10 lg:grid-cols-3">
               {packages.map((p) => (
                 <div
                   key={p.id}
-                  className={`rounded-xl border p-8 bg-white shadow-soft transition-colors hover:border-cobalt ${
-                    p.id === 'catalogo' ? 'border-cobalt' : 'border-border'
-                  }`}
+                  className="rounded-lg border border-line bg-white p-8 shadow-soft transition-all hover:border-cobalt hover:shadow-lift"
                 >
-                  <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
-                    p.id === 'catalogo'
-                      ? 'bg-cobalt/10 text-cobalt border border-cobalt/20'
-                      : 'bg-border/50 text-slate border border-border'
-                  }`}>
-                    {p.tag}
-                  </span>
-                  <h3 className="mt-4 text-base font-bold text-ink">{p.name}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate">
+                  {p.tag && (
+                    <p className="mb-4 text-[10px] font-bold uppercase tracking-widest text-slate">
+                      {p.tag}
+                    </p>
+                  )}
+                  <h3 className="text-base font-bold text-ink mb-3">{p.name}</h3>
+                  <p className="text-sm text-slate leading-relaxed mb-6">
                     {p.description}
                   </p>
-                  <ul className="mt-6 space-y-3">
+                  <ul className="space-y-3 mb-8">
                     {p.features.slice(0, 5).map((f) => (
                       <li key={f} className="flex items-start gap-2 text-xs text-slate leading-relaxed">
                         <span className="mt-0.5 h-3 w-3 shrink-0 text-cobalt">•</span>
@@ -89,42 +78,41 @@ export default function ServicesTabs() {
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-8 pt-6 border-t border-border">
-                    <button
-                      type="button"
-                      onClick={() => selectService(p.name)}
-                      className="w-full rounded-lg border border-border bg-white px-4 py-2.5 text-xs font-bold text-ink transition-colors hover:border-cobalt hover:bg-smoke"
+                  <button
+                    type="button"
+                    onClick={() => selectService(p.name)}
+                    className="w-full rounded-lg border border-cobalt bg-cobalt px-4 py-3 text-xs font-bold text-white uppercase tracking-wider transition-colors hover:bg-cobalt/90"
+                  >
+                    Cotizar este plan
+                  </button>
+                  {p.demo && (
+                    <a
+                      href={p.demo.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-4 block text-center text-xs font-semibold text-cobalt uppercase tracking-wider hover:underline"
                     >
-                      Cotizar este plan
-                    </button>
-                    {p.demo && (
-                      <a
-                        href={p.demo.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-3 w-full inline-flex items-center justify-center gap-1 rounded-lg border border-border bg-white px-4 py-2 text-xs font-bold text-slate transition-colors hover:border-cobalt hover:text-cobalt"
-                      >
-                        Ver demo <ArrowRightIcon className="h-3.5 w-3.5" />
-                      </a>
-                    )}
-                  </div>
+                      Ver demo
+                    </a>
+                  )}
                 </div>
               ))}
             </div>
           )}
 
+          {/* PESTAÑA 2: Soluciones Digitales */}
           {activeTab === 'digital' && (
-            <div className="grid gap-8 lg:grid-cols-3">
+            <div className="grid gap-10 lg:grid-cols-3">
               {solucionesDigitalesServices.map((s) => (
-                <div key={s.id} className="rounded-xl border p-8 bg-white shadow-soft transition-colors hover:border-cobalt">
+                <div key={s.id} className="rounded-lg border border-line bg-white p-8 shadow-soft transition-all hover:border-cobalt hover:shadow-lift">
                   <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-cobalt/10 text-cobalt mb-6">
-                    <Icon name={s.icon} className="h-5 w-5" />
+                    <Icon name={s.icon} className="h-5 w-5 icon-unified" strokeWidth={1.75} />
                   </div>
-                  <h3 className="text-base font-bold text-ink">{s.name}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate">
+                  <h3 className="text-base font-bold text-ink mb-3">{s.name}</h3>
+                  <p className="text-sm text-slate leading-relaxed mb-6">
                     {s.description}
                   </p>
-                  <ul className="mt-6 space-y-3 flex-1">
+                  <ul className="space-y-3 mb-8 flex-1">
                     {s.details.slice(0, 5).map((d) => (
                       <li key={d} className="flex items-start gap-2 text-xs text-slate leading-relaxed">
                         <span className="mt-0.5 h-3 w-3 shrink-0 text-cobalt">•</span>
@@ -132,50 +120,44 @@ export default function ServicesTabs() {
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-6 pt-6 border-t border-border">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate mb-1">
-                      Cotización personalizada
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => selectService(s.name)}
-                      className="w-full rounded-lg border border-cobalt bg-cobalt px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-cobalt-hover"
-                    >
-                      Solicitar cotización
-                    </button>
-                  </div>
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-slate mb-3">
+                    Cotización personalizada
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => selectService(s.name)}
+                    className="w-full rounded-lg border border-cobalt bg-cobalt px-4 py-3 text-xs font-bold text-white uppercase tracking-wider transition-colors hover:bg-cobalt/90"
+                  >
+                    Solicitar cotización
+                  </button>
                 </div>
               ))}
             </div>
           )}
 
+          {/* PESTAÑA 3: Soporte TI Remoto */}
           {activeTab === 'soporte' && (
             <>
-              <div className="mb-10">
-                <p className="text-sm leading-relaxed text-slate max-w-lg">
-                  Atención informática remota vía AnyDesk. Resolvemos problemas
-                  de software, instalaciones y configuraciones sin que tengas que
-                  desplazar tu equipo.
-                </p>
-              </div>
-              <div className="grid gap-6 lg:grid-cols-2">
+              <p className="text-sm text-slate leading-relaxed max-w-lg mb-14">
+                Atención informática remota por AnyDesk. Resolvemos problemas de
+                software, instalaciones y configuraciones sin desplazar tu equipo.
+              </p>
+              <div className="grid gap-8 lg:grid-cols-3">
                 {soporteTIServices.map((s) => (
-                  <div key={s.id} className="rounded-xl border p-8 bg-white shadow-soft transition-colors hover:border-cobalt">
+                  <div key={s.id} className="rounded-lg border border-line bg-white p-8 shadow-soft transition-all hover:border-cobalt hover:shadow-lift">
                     <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-cobalt/10 text-cobalt mb-6">
-                      <Icon name={s.icon} className="h-5 w-5" />
+                      <Icon name={s.icon} className="h-5 w-5 icon-unified" strokeWidth={1.75} />
                     </div>
-                    <h3 className="text-base font-bold text-ink">{s.name}</h3>
-                    <p className="mt-2 text-sm text-slate">{s.description}</p>
-                    <div className="mt-4 pt-4 border-t border-border">
-                      <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
-                        s.priceLabel === 'Cotización previa'
-                          ? 'bg-border/50 text-slate border border-border'
-                          : 'bg-cobalt/10 text-cobalt border border-cobalt/20'
-                      }`}>
+                    <h3 className="text-base font-bold text-ink mb-3">{s.name}</h3>
+                    <p className="text-sm text-slate leading-relaxed mb-6">
+                      {s.description}
+                    </p>
+                    <div className="mb-6">
+                      <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-bold bg-cobalt/10 text-cobalt border border-cobalt/20`}>
                         {s.priceLabel}
                       </span>
                     </div>
-                    <ul className="mt-4 space-y-2">
+                    <ul className="space-y-2 mb-8">
                       {s.details.slice(0, 3).map((d) => (
                         <li key={d} className="flex items-start gap-2 text-xs text-slate leading-relaxed">
                           <span className="mt-0.5 h-3 w-3 shrink-0 text-cobalt">•</span>
@@ -184,58 +166,26 @@ export default function ServicesTabs() {
                       ))}
                     </ul>
                     {s.note && (
-                      <div className="mt-4 pt-3 border-t border-border/50">
+                      <div className="mb-6 pt-4 border-t border-line/50">
                         <p className="text-[10px] text-slate leading-relaxed">
                           {s.note}
                         </p>
                       </div>
                     )}
+                    <button
+                      type="button"
+                      onClick={() => selectService(s.name)}
+                      className="w-full rounded-lg border border-cobalt bg-cobalt px-4 py-3 text-xs font-bold text-white uppercase tracking-wider transition-colors hover:bg-cobalt/90"
+                    >
+                      Solicitar soporte
+                    </button>
                   </div>
                 ))}
-              </div>
-              <div className="mt-12 rounded-lg border border-border/50 bg-smoke p-6">
-                <p className="text-sm text-slate leading-relaxed">
-                  <strong className="text-ink">Cómo funciona:</strong>
-                  1. Cuéntanos tu problema →{' '}
-                  <span className="text-cobalt">2. Conexión segura por AnyDesk</span>
-                  → 3. Solución remota.
-                  <br />
-                  <span className="block mt-1 text-[10px] text-slate">
-                    Las fallas físicas de hardware y las intervenciones que
-                    requieren acceso presencial quedan excluidas de esta modalidad.
-                  </span>
-                </p>
               </div>
             </>
           )}
         </div>
-
-        {activeTab === 'digital' && (
-          <p className="mt-10 text-center text-[11px] text-slate max-w-2xl mx-auto leading-relaxed">
-            Cada proyecto es diferente. Evaluamos tus necesidades, funcionalidades
-            y objetivos para ofrecerte una propuesta adaptada a tu negocio.
-            <br />
-            No se incluyen ERP contable, facturación electrónica SUNAT,
-            pasarelas de pago, integraciones bancarias ni desarrollos de alta
-            complejidad como servicios estándar.
-          </p>
-        )}
       </div>
     </section>
-  );
-}
-
-function ArrowRightIcon({ className }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      fill="none"
-      viewBox="0 0 24 24"
-      stroke="currentColor"
-      strokeWidth={2}
-    >
-      <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-    </svg>
   );
 }

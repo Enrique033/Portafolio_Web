@@ -8,19 +8,20 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        smoke: '#FAFAFA',
-        cobalt: '#1D4ED8',
-        'cobalt-hover': '#1E40AF',
-        ink: '#111827',
-        slate: '#4B5563',
-        border: '#E5E7EB',
+        ivory: '#FBFBFD',
+        paper: '#FFFFFF',
+        line: '#E4E7EC',
+        ink: '#0F172A',
+        slate: '#475569',
+        cobalt: '#1E40AF',
+        teal: '#0F766E',
       },
       boxShadow: {
-        soft: '0 1px 2px rgba(17, 24, 39, 0.04), 0 12px 32px -12px rgba(17, 24, 39, 0.06)',
-        lift: '0 4px 12px -4px rgba(17, 24, 39, 0.06)',
+        soft: '0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 12px -4px rgba(15, 23, 42, 0.04)',
+        lift: '0 6px 16px -6px rgba(15, 23, 42, 0.08)',
       },
       fontFamily: {
-        sans: ['var(--font-inter)', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-pjs)', 'Plus Jakarta Sans', 'var(--font-inter)', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
     },
   },
