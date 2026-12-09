@@ -2,7 +2,7 @@
   "name": "wenbya-portfolio",
   "version": "1.0.0",
   "private": true,
-  "description": "Desarrollo de p\u00e1ginas web en Lima: web informativa, catálogo digital y tienda online . 3 demos reales publicadas, cotizador inteligente y atenci\u00f3n por WhatsApp.",
+  "description": "Desarrollo de páginas web en Lima: web informativa, catálogo digital y tienda online . 3 demos reales publicadas, cotizador inteligente y atención por WhatsApp.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -11,6 +11,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "framer-motion": "^10.18.0",
     "lucide-react": "^0.462.0",
     "next": "14.2.35",
     "react": "^18.3.1",
