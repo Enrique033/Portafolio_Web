@@ -1,7 +1,7 @@
-'use client';
+﻿'use client';
 
 import { Check, ShieldCheck } from 'lucide-react';
-import { maintenancePlans, getWhatsAppLink } from '@/data/portfolioData';
+import { maintenancePlans } from '@/data/portfolioData';
 import Reveal from '@/components/shared/Reveal';
 
 export default function MaintenancePlans() {
@@ -37,10 +37,6 @@ export default function MaintenancePlans() {
                 )}
                 <h3 className="text-base font-bold text-slate-900">{p.name}</h3>
                 <p className="mt-1 text-xs text-slate-500">{p.desc}</p>
-                <p className="mt-4 text-2xl font-extrabold text-slate-900">
-                  S/ {p.price}
-                  <span className="text-sm font-medium text-slate-400">/mes</span>
-                </p>
                 <ul className="mt-4 flex-1 space-y-2">
                   {p.features.map((f) => (
                     <li key={f} className="flex items-start gap-2 text-sm text-slate-600">
@@ -49,12 +45,10 @@ export default function MaintenancePlans() {
                   ))}
                 </ul>
                 <a
-                  href={getWhatsAppLink('Hola, NEXUS STUDIO! Quiero el plan de mantenimiento ' + p.name + '.')}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="#contacto?servicio=soporte-ti"
                   className="mt-5 inline-flex items-center justify-center rounded-xl border border-emerald-600/30 bg-white px-4 py-2.5 text-sm font-bold text-emerald-700 transition-all hover:border-emerald-600/50 hover:bg-emerald-600/10"
                 >
-                  Contratar plan
+                  Solicitar información
                 </a>
               </div>
             </Reveal>

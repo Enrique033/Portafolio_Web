@@ -1,6 +1,6 @@
 'use client';
 
-import { getWhatsAppLink } from '@/data/portfolioData';
+import { getFloatingWhatsAppMessage, getWhatsAppLink } from '@/data/portfolioData';
 
 /** Logo oficial de WhatsApp (SVG inline, sin dependencias). */
 function WhatsAppIcon({ className = 'h-7 w-7' }) {
@@ -13,19 +13,19 @@ function WhatsAppIcon({ className = 'h-7 w-7' }) {
 
 /**
  * Widget flotante permanente SOLO WhatsApp (esquina inferior derecha).
- * Tooltip con branding NEXUS STUDIO al hacer hover/click.
+ * Tooltip con branding WENBYA al hacer hover/click.
  */
 export default function WhatsAppFloating({ position = 'right-5 bottom-5 z-50' }) {
   return (
     <div className={`fixed ${position} group`} data-whatsapp-floating>
       {/* Tooltip */}
-      <div className="pointer-events-none absolute bottom-20 right-1 mb-2 w-56 rounded-xl border border-slate-200 bg-white p-3 text-xs shadow-xl transition-all duration-300 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0">
+      <div className="pointer-events-none absolute bottom-20 right-1 mb-2 w-60 rounded-xl border border-slate-200 bg-white p-3 text-xs shadow-xl transition-all duration-300 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0">
         <p className="font-semibold text-slate-900">¿Hablamos? 🚀</p>
-        <p className="mt-1 text-slate-500">Cotiza tu web en menos de 15 minutos.</p>
+        <p className="mt-1 text-slate-500">Respuesta en menos de 24 h.</p>
       </div>
 
       <a
-        href={getWhatsAppLink('Hola, NEXUS STUDIO! Quiero cotizar una página web.')}
+        href={getWhatsAppLink(getFloatingWhatsAppMessage())}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chatear por WhatsApp"

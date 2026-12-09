@@ -43,15 +43,14 @@ export function getWhatsAppNumber() {
   return normalizeWhatsAppPhone(WHATSAPP_PHONE);
 }
 
-/** Mensaje detallado del botón flotante: indica paquetes y precios "desde". */
+/** Mensaje detallado del botón flotante. */
 export function getFloatingWhatsAppMessage() {
   return [
-    'Hola, WENBYA 👋 Quiero cotizar una página web.',
+    'Hola, WENBYA 👋 Quiero información sobre sus servicios tecnológicos.',
     '',
-    'Vi estos paquetes en su web:',
-    ...packages.map((p) => `• ${p.name}: desde ${money(p.price)} (entrega: ${p.delivery})`),
+    'Estoy interesado en: soporte informático, desarrollo web o soluciones digitales.',
     '',
-    '¿Me ayudas con una cotización? Gracias.',
+    '¿Me pueden ayudar con una cotización? Gracias.',
   ].join('\n');
 }
 
@@ -335,6 +334,124 @@ export const portfolioProjects = [
 // (sin proyectos duplicados ni inventados).
 // ────────────────────────────────────────────────────────────────────────────────
 export const portfolioProjectsExtended = portfolioProjects;
+
+// ───────────────────── Servicios de Soporte TI ─────────────────────
+
+export const soporteTIServices = [
+  {
+    id: 'formateo-windows',
+    name: 'Formateo e instalación de Windows',
+    icon: 'RefreshCw',
+    description:
+      'Instalación limpia de Windows, formateo de disco y configuración inicial para dejar tu computadora como nueva.',
+    benefit:
+      'Equipo más rápido, libre de errores y listo para trabajar con los controladores actualizados.',
+  },
+  {
+    id: 'optimizacion-pc',
+    name: 'Optimización de PC y laptops',
+    icon: 'Zap',
+    description:
+      'Limpieza de archivos temporales, desfragmentación, gestión de inicio y ajuste de rendimiento del sistema.',
+    benefit:
+      'Tu computadora recupera velocidad y responde más rápido en tareas diarias.',
+  },
+  {
+    id: 'instalacion-programas',
+    name: 'Instalación y configuración de programas',
+    icon: 'Code2',
+    description:
+      'Instalación y configuración de software, aplicativos y herramientas según las necesidades de tu negocio o uso personal.',
+    benefit:
+      'Tus programas instalados correctamente y configurados para funcionar sin contratiempos.',
+  },
+  {
+    id: 'impresoras-perifericos',
+    name: 'Configuración de impresoras y periféricos',
+    icon: 'Printer',
+    description:
+      'Instalación y configuración de impresoras, escáneres, teclados, ratones y otros dispositivos periféricos.',
+    benefit:
+      'Todos tus dispositivos conectados y listos para usarse de inmediato.',
+  },
+  {
+    id: 'diagnostico-mantenimiento',
+    name: 'Diagnóstico y mantenimiento informático',
+    icon: 'Wrench',
+    description:
+      'Revisión completa de hardware y software, identificación de fallas y mantenimiento preventivo de equipos.',
+    benefit:
+      'Previene fallas futuras y alarga la vida útil de tus computadoras.',
+  },
+  {
+    id: 'redes-basicas',
+    name: 'Configuración básica de redes',
+    icon: 'Wifi',
+    description:
+      'Configuración de redes locales, routers, compartición de archivos y conexión a internet para hogares y oficinas pequeñas.',
+    benefit:
+      'Conectividad estable y segura entre todos tus dispositivos.',
+  },
+];
+
+// ───────────────────── Soluciones Digitales ─────────────────────
+
+export const solucionesDigitalesServices = [
+  {
+    id: 'inventario',
+    name: 'Sistema de control de inventario',
+    icon: 'Box',
+    description:
+      'Herramienta para registrar productos, controlar existencias y consultar movimientos de inventario de forma sencilla.',
+    benefit:
+      'Tienes visibilidad total de tu stock y evitas pérdidas por descontrol de mercadería.',
+  },
+  {
+    id: 'control-ventas',
+    name: 'Registro y control de ventas',
+    icon: 'ShoppingCart',
+    description:
+      'Solución para registrar operaciones de venta, consultar historial y mantener el control de los movimientos comerciales.',
+    benefit:
+      'Llevas un registro ordenado de cada venta y sabes cuánto vendes en tiempo real.',
+  },
+  {
+    id: 'gestion-clientes',
+    name: 'Gestión y seguimiento de clientes',
+    icon: 'Users',
+    description:
+      'Organiza la información de tus clientes, registra interacciones y facilita el seguimiento comercial para fidelizarlos.',
+    benefit:
+      'Mejor relación con tus clientes y más oportunidades de venta de seguimiento.',
+  },
+  {
+    id: 'automatizacion',
+    name: 'Automatización de tareas',
+    icon: 'Zap',
+    description:
+      'Digitalización y automatización de actividades repetitivas para reducir procesos manuales y ahorrar tiempo.',
+    benefit:
+      'Menos trabajo manual y más tiempo para enfocarte en hacer crecer tu negocio.',
+  },
+  {
+    id: 'indicadores-reportes',
+    name: 'Paneles de indicadores y reportes',
+    icon: 'BarChart3',
+    description:
+      'Herramientas visuales para consultar información relevante del negocio mediante indicadores, estadísticas y reportes.',
+    benefit:
+      'Tomas decisiones basadas en datos claros y actualizados de tu negocio.',
+  },
+  {
+    id: 'herramientas-personalizadas',
+    name: 'Herramientas digitales personalizadas',
+    icon: 'Sliders',
+    description:
+      'Desarrollo de pequeñas aplicaciones y herramientas adaptadas a las necesidades específicas de cada negocio.',
+    benefit:
+      'Una solución hecha a la medida de tu operación, sin funciones que no usarás.',
+  },
+];
 
 // ───────────────────── Proceso de trabajo (sección extra) ─────────────────────
 

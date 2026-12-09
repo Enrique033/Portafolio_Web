@@ -75,8 +75,8 @@ export async function POST(request) {
   const email = sanitize(body.email, 160);
   const phone = sanitize(body.phone, 30);
   const message = sanitize(body.message, 2000);
-  const type = sanitize(body.type, 30) || 'general';
-  const pkg = sanitize(body.package, 60);
+  const type = sanitize(body.type, 30) || 'contact';
+  const service = sanitize(body.service, 60) || 'Consulta general';
 
   const validEmail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
 
@@ -87,21 +87,21 @@ export async function POST(request) {
     );
   }
 
-  const to = process.env.CONTACT_EMAIL || 'hola@nexusstudio.dev';
+  const to = process.env.CONTACT_EMAIL || 'elvissebas39@gmail.com';
 
   const payload = {
     to,
-    subject: `[NEXUS WEB] Cotización ${type} · ${name}`,
+    subject: `[WENBYA] Nueva solicitud de contacto - ${service}`,
     html: `
       <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden">
         <div style="background:#111827;padding:20px;text-align:center">
-          <h1 style="color:#fff;font-size:18px;margin:0">NUEVA SOLICITUD · ${String(type).toUpperCase()}</h1>
+          <h1 style="color:#fff;font-size:18px;margin:0">NUEVA SOLICITUD · ${String(service).toUpperCase()}</h1>
         </div>
         <div style="padding:24px">
           <p><strong>Nombre:</strong> ${name}</p>
           <p><strong>Correo:</strong> ${email}</p>
           <p><strong>Teléfono:</strong> ${phone || '—'}</p>
-          ${pkg ? `<p><strong>Paquete:</strong> ${pkg}</p>` : ''}
+          <p><strong>Servicio solicitado:</strong> ${service}</p>
           <p><strong>Mensaje:</strong></p>
           <pre style="white-space:pre-wrap;background:#f9fafb;padding:12px;border-radius:8px">${message || '—'}</pre>
         </div>

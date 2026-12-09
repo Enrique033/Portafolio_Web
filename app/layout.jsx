@@ -8,16 +8,16 @@ const inter = Inter({
 });
 
 // URL pública del sitio (configurable en Vercel; fallback de marca).
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://nexus-studio.vercel.app';
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://wenbya.com';
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'NEXUS STUDIO — Diseño y Desarrollo Web & Soluciones Digitales',
-    template: '%s | NEXUS STUDIO',
+    default: 'WENBYA — Diseño y Desarrollo Web & Soluciones Digitales',
+    template: '%s | WENBYA',
   },
   description:
-    'Diseño y desarrollo de páginas web en Lima: web informativa, catálogo digital y tienda online llave en mano. Mira las 3 demos reales publicadas, cotiza en 1 minuto y consulta por WhatsApp.',
+    'Diseño y desarrollo de páginas web en Perú: web informativa, catálogo digital y tienda online llave en mano. Mira las 3 demos reales publicadas, cotiza en 1 minuto y consulta por WhatsApp.',
   keywords: [
     'desarrollo web',
     'diseño web',
@@ -28,43 +28,43 @@ export const metadata = {
     'freelance',
     'diseño de páginas web',
     'páginas web',
-    'Lima',
-    'NEXUS STUDIO',
+    'Perú',
+    'WENBYA',
   ],
-  authors: [{ name: 'NEXUS STUDIO', url: SITE_URL }],
-  creator: 'NEXUS STUDIO',
+  authors: [{ name: 'WENBYA', url: SITE_URL }],
+  creator: 'WENBYA',
   openGraph: {
-    title: 'NEXUS STUDIO — Creamos webs que convierten',
+    title: 'WENBYA — Creamos webs que convierten',
     description:
       'Explora nuestro portafolio de proyectos reales y cotiza tu página web en menos de 1 minuto.',
     type: 'website',
     locale: 'es_PE',
-    siteName: 'NEXUS STUDIO',
+    siteName: 'WENBYA',
     url: SITE_URL,
     images: [
       {
         url: 'https://images.unsplash.com/photo-1521693491424-f88a9ae0b2c2?q=80&w=1200&auto=format&fit=crop',
         width: 1200,
         height: 630,
-        alt: 'NEXUS STUDIO',
+        alt: 'WENBYA',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'NEXUS STUDIO — Creamos webs que convierten',
+    title: 'WENBYA — Creamos webs que convierten',
     description:
-      'Portafolio de proyectos de NEXUS STUDIO: webs reales y cotización por WhatsApp.',
+      'Portafolio de proyectos de WENBYA: webs reales y cotización por WhatsApp.',
     images: [
       'https://images.unsplash.com/photo-1521693491424-f88a9ae0b2c2?q=80&w=1200&auto=format&fit=crop',
     ],
   },
   icons: {
     icon: [
-      { url: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="%234F46E5"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-family="system-ui" font-size="20" font-weight="900" fill="white">N</text></svg>', type: 'image/svg+xml' },
+      { url: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="%234F46E5"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-family="system-ui" font-size="20" font-weight="900" fill="white">W</text></svg>', type: 'image/svg+xml' },
     ],
     apple: [
-      { url: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="%234F46E5"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-family="system-ui" font-size="20" font-weight="900" fill="white">N</text></svg>', type: 'image/svg+xml' },
+      { url: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="%234F46E5"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-family="system-ui" font-size="20" font-weight="900" fill="white">W</text></svg>', type: 'image/svg+xml' },
     ],
   },
 };
