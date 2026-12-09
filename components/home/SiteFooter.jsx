@@ -1,15 +1,20 @@
-﻿'use client';
-
-import { ArrowUpRight } from 'lucide-react';
-import { Instagram, Facebook, Linkedin } from 'lucide-react';
-import { AGENCY_NAME, CONTACT_EMAIL, WHATSAPP_DISPLAY, getFloatingWhatsAppMessage, getWhatsAppLink } from '@/data/portfolioData';
+import Link from 'next/link';
+import { ArrowUpRight, Mail, Phone } from 'lucide-react';
+import { WhatsAppIcon } from '@/components/shared/WhatsAppFloating';
+import {
+  AGENCY_NAME,
+  CONTACT_EMAIL,
+  getFloatingWhatsAppMessage,
+  getWhatsAppNumber,
+  getWhatsAppLink,
+} from '@/data/portfolioData';
 
 const YEAR = new Date().getFullYear();
 
-const SERVICE_LINKS = [
-  { label: 'Desarrollo Web', href: '#servicios?tab=web' },
-  { label: 'Soluciones Digitales', href: '#servicios?tab=digital' },
-  { label: 'Soporte TI Remoto', href: '#servicios?tab=soporte' },
+const FOOTER_LINKS = [
+  { label: 'Proyectos', href: '#portafolio' },
+  { label: 'Servicios', href: '#servicios' },
+  { label: 'Contacto', href: '#contacto' },
 ];
 
 const DEMO_LINKS = [
@@ -20,93 +25,106 @@ const DEMO_LINKS = [
 
 export default function SiteFooter() {
   return (
-    <footer id="footer" className="border-t border-line bg-white">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid gap-12 md:grid-cols-4 lg:grid-cols-4 border-t pt-8">
-          {/* Col 1: Marca */}
+    <footer id="footer" className="overflow-hidden border-t border-line">
+      <div className="mx-auto max-w-[90rem] px-5 pb-8 pt-16 sm:px-8 sm:pt-24 lg:px-14">
+        <div className="grid gap-12 border-b border-line pb-14 md:grid-cols-[1.4fr_0.6fr_0.8fr] lg:gap-20">
           <div>
-            <div className="flex items-center gap-2 mb-6">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-cobalt text-white text-xs font-black tracking-tighter">
-                W
-              </span>
-              <span className="text-sm font-extrabold tracking-tight text-ink uppercase tracking-wider">
-                WENBYA
-              </span>
-            </div>
-            <p className="text-sm leading-relaxed text-slate max-w-xs">
-              Desarrollo web, soluciones digitales y soporte TI remoto para
-              emprendedores y empresas en Perú.
+            <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.24em] text-cobalt">
+              ¿Tienes algo en mente?
+            </p>
+            <Link
+              href="#contacto"
+              className="group inline-flex items-center gap-4 text-4xl font-semibold tracking-[-0.06em] text-ink transition-colors hover:text-cobalt sm:text-6xl"
+            >
+              Hagámoslo real
+              <ArrowUpRight className="h-7 w-7 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+            </Link>
+            <p className="mt-7 max-w-md text-sm leading-6 text-slate">
+              Diseño, desarrollo web y soluciones digitales pensadas para
+              negocios con ganas de avanzar.
             </p>
           </div>
 
-          {/* Col 2: Servicios */}
           <div>
-            <h4 className="text-[10px] font-bold uppercase tracking-widest text-slate mb-6">Servicios</h4>
-            <ul className="space-y-4 text-sm">
-              {SERVICE_LINKS.map((l) => (
-                <li key={l.label}>
-                  <a href={l.href} className="text-slate transition-colors hover:text-cobalt">{l.label}</a>
+            <h2 className="mb-5 text-[9px] font-semibold uppercase tracking-[0.2em] text-slate">
+              Explora
+            </h2>
+            <ul className="space-y-3">
+              {FOOTER_LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="text-sm text-ink transition-colors hover:text-cobalt">
+                    {link.label}
+                  </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Col 3: Demos */}
           <div>
-            <h4 className="text-[10px] font-bold uppercase tracking-widest text-slate mb-6">Demos en vivo</h4>
-            <ul className="space-y-4 text-sm">
-              {DEMO_LINKS.map((l) => (
-                <li key={l.label}>
+            <h2 className="mb-5 text-[9px] font-semibold uppercase tracking-[0.2em] text-slate">
+              Demos en vivo
+            </h2>
+            <ul className="space-y-3">
+              {DEMO_LINKS.map((link) => (
+                <li key={link.href}>
                   <a
-                    href={l.href}
+                    href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-sm font-medium text-slate transition-colors hover:text-cobalt"
+                    className="group inline-flex items-center gap-2 text-sm text-ink transition-colors hover:text-cobalt"
                   >
-                    {l.label}
-                    <ArrowUpRight className="h-3.5 w-3.5 text-cobalt icon-unified" strokeWidth={1.75} />
+                    {link.label}
+                    <ArrowUpRight className="h-3 w-3 text-slate transition-colors group-hover:text-cobalt" />
                   </a>
                 </li>
               ))}
             </ul>
           </div>
-
-          {/* Col 4: Contacto */}
-          <div>
-            <h4 className="text-[10px] font-bold uppercase tracking-widest text-slate mb-6">Contacto</h4>
-            <ul className="space-y-4 text-sm text-slate">
-              <li className="flex items-start gap-3">
-                <span className="mt-0.5 flex h-5 w-5 items-center justify-center rounded-lg bg-cobalt/10 text-cobalt">
-                  <span className="text-[9px]">●</span>
-                </span>
-                <a href={getWhatsAppLink(getFloatingWhatsAppMessage())} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-cobalt">
-                  {WHATSAPP_DISPLAY}
-                </a>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="mt-0.5 flex h-5 w-5 items-center justify-center rounded-lg bg-cobalt/10 text-cobalt">
-                  <span className="text-[9px]">@</span>
-                </span>
-                <a href={`mailto:${CONTACT_EMAIL}`} className="transition-colors hover:text-cobalt">{CONTACT_EMAIL}</a>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="mt-0.5 flex h-5 w-5 items-center justify-center rounded-lg bg-cobalt/10 text-cobalt">
-                  <span className="text-[9px]">●</span>
-                </span>
-                Lima, Perú · Atención remota
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="mt-0.5 flex h-5 w-5 items-center justify-center rounded-lg bg-cobalt/10 text-cobalt">
-                  <span className="text-[9px]">⌚</span>
-                </span>
-                Lun — Sáb · 9:00 — 20:00
-              </li>
-            </ul>
-          </div>
         </div>
 
-        <div className="mt-12 border-t border-line pt-8 text-center text-[10px] text-slate">
-          <p>© {YEAR} {AGENCY_NAME}. Todos los derechos reservados.</p>
+        <div className="flex flex-col gap-5 pt-7 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-[clamp(3rem,12vw,10rem)] font-extrabold leading-[0.8] tracking-[-0.09em] text-ink">
+              {AGENCY_NAME}
+              <span className="text-cobalt">.</span>
+            </p>
+            <p className="mt-4 text-[9px] uppercase tracking-[0.16em] text-slate">
+              © {YEAR} {AGENCY_NAME} · Lima, Perú
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-x-5 gap-y-2 text-[10px] text-slate">
+            <div className="flex items-center gap-2">
+              <a
+                href={`tel:+${getWhatsAppNumber()}`}
+                aria-label="Llamar a WENBYA"
+                title="Llamar a WENBYA"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-ink transition-colors hover:border-cobalt hover:text-cobalt focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt"
+              >
+                <Phone className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                aria-label="Enviar correo a WENBYA"
+                title="Enviar correo a WENBYA"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-ink transition-colors hover:border-cobalt hover:text-cobalt focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt"
+              >
+                <Mail className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a
+                href={getWhatsAppLink(getFloatingWhatsAppMessage())}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Contactar a WENBYA por WhatsApp"
+                title="WhatsApp"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-ink transition-colors hover:border-cobalt hover:text-cobalt focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt"
+              >
+                <WhatsAppIcon />
+              </a>
+            </div>
+            <Link href="#inicio" className="inline-flex items-center gap-1 text-ink transition-colors hover:text-cobalt">
+              Volver arriba <span aria-hidden="true">↑</span>
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

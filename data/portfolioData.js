@@ -97,7 +97,7 @@ export function buildQuoteMessage({ name, email, phone, pkg, addonIds, message }
 
 export const heroMetrics = [
   { icon: 'Rocket', value: '100%', label: 'Diseño a tu medida' },
-  { icon: 'Globe', value: '3', label: 'Demos reales publicadas' },
+  { icon: 'Globe', value: '03', label: 'Demos' },
   { icon: 'MessageCircle', value: '<24h', label: 'Respuesta por WhatsApp' },
   { icon: 'LifeBuoy', value: '30 días', label: 'Soporte post-entrega' },
 ];
@@ -177,6 +177,21 @@ export const packages = [
       'Panel de administración de pedidos',
       'Filtros, buscador y sección "Mi Cuenta"',
       'Capacitación y 90 días de soporte',
+    ],
+  },
+  {
+    id: 'wordpress-elementor',
+    name: 'Desarrollo o rediseño web con WordPress + Elementor',
+    tag: 'Cotización personalizada',
+    description:
+      'Creamos o renovamos páginas administrables en WordPress con Elementor, adaptadas a la identidad de tu negocio y listas para verse bien en móvil y escritorio.',
+    accent: 'violet',
+    priceLabel: 'Cotización personalizada',
+    features: [
+      'Páginas informativas, de servicios o landing pages',
+      'Diseño y maquetación con Elementor',
+      'Rediseño de sitios existentes',
+      'Diseño adaptable a móvil y escritorio',
     ],
   },
 ];
@@ -288,7 +303,6 @@ export const portfolioProjects = [
     name: 'Estudio Morada',
     brand: 'Morada · Diseño de interiores',
     category: 'informativa',
-    tagline: 'Fachada online del estudio con galería y contacto',
     description:
       'Sitio corporativo para un estudio de diseño de interiores: presentación, galería de proyectos reales, reseñas y formulario de captación directo.',
     href: 'https://morada-estudio.vercel.app/',
@@ -303,7 +317,6 @@ export const portfolioProjects = [
     name: 'Catálogo Lumbre',
     brand: 'Lumbre · Decoración & Hogar',
     category: 'catalogo',
-    tagline: 'Vitrina interactiva con cotización masiva por WhatsApp',
     description:
       'Una vitrina premium para mostrar productos, con filtros avanzados y exportación de cotizaciones en lote. Perfecto para rubros que venden por pedido.',
     href: 'https://lumbre-catalogo.vercel.app/',
@@ -318,7 +331,6 @@ export const portfolioProjects = [
     name: 'CUMBRE Tostaduría',
     brand: 'CUMBRE · Tostaduría de café',
     category: 'tienda',
-    tagline: 'Checkout en vivo: carrito, cupones y envíos',
     description:
       'E-commerce real y en producción para una tostaduría de café de especialidad: catálogo, carrito persistente, cupones de descuento y pedidos que llegan directos por WhatsApp.',
     href: 'https://cumbretostaduria.vercel.app/',
@@ -401,92 +413,53 @@ export const soporteTIServices = [
 export const solucionesDigitalesServices = [
   {
     id: 'excel-sheets',
-    name: 'Excel y Google Sheets',
+    name: 'Automatizaciones con Excel y Google Sheets',
     icon: 'BarChart3',
     priceLabel: 'Cotización personalizada',
     description:
-      'Organiza y automatiza actividades de tu negocio sin necesidad de desarrollar un sistema web completo.',
+      'Automatizamos tareas recurrentes con plantillas, fórmulas y reportes. Ideal para emprendedores y equipos pequeños que gestionan inventarios, ventas, costos o clientes en Excel o Google Sheets.',
     benefit:
-      'Plantillas, control de inventario, ventas, gastos y reportes adaptados a tu forma de trabajar.',
+      'Menos trabajo manual y una vista más clara de las operaciones diarias de tu negocio.',
     category: 'excel-sheets',
     details: [
-      'Plantillas personalizadas',
-      'Control de ingresos y gastos',
-      'Registro de ventas y pedidos',
-      'Control de inventarios',
-      'Registro y seguimiento de clientes',
-      'Calculadoras de precios, costos y ganancias',
-      'Reportes y dashboards',
-      'Automatización con fórmulas, validaciones y herramientas compatibles',
-      'Macros o Google Apps Script según requerimientos',
+      'Inventarios: existencias, entradas y salidas.',
+      'Ventas y finanzas: pedidos, ingresos, gastos, costos y márgenes.',
+      'Clientes y operaciones: seguimiento de pedidos, citas o tareas.',
+      'Automatizaciones y reportes: alertas, dashboards, fórmulas o scripts.',
     ],
     examples: [
-      'Tienda que controla productos y existencias',
-      'Emprendedor que conoce sus ingresos y gastos',
-      'Negocio que registra pedidos y clientes',
-      'Persona que genera reportes automáticamente',
+      'Tiendas pequeñas que necesitan controlar productos y existencias.',
+      'Emprendedores que quieren ordenar ventas, gastos y ganancias.',
+      'Equipos que registran pedidos, clientes, citas o tareas.',
+      'Negocios que preparan reportes de forma recurrente.',
     ],
     note:
-      'No son sistemas multiusuario robustos: son archivos convencionales de Excel o Sheets.',
+      'Son automatizaciones sobre hojas de cálculo; no reemplazan un sistema multiusuario o ERP.',
   },
   {
-    id: 'aplicaciones-web',
-    name: 'Aplicaciones web con interfaz',
+    id: 'aplicacion-web',
+    name: 'Aplicaciones web a medida',
     icon: 'Globe',
     priceLabel: 'Cotización personalizada',
     description:
-      'Accede a tus herramientas desde un navegador y administra la información de tu negocio de forma más organizada.',
+      'Herramientas sencillas que se usan desde el navegador para centralizar tareas y datos. Ideales para emprendedores y equipos pequeños que necesitan ordenar un proceso concreto.',
     benefit:
-      'Información centralizada, interfaz adaptada a tu negocio y menos dependencia de registros manuales.',
+      'Un panel claro para administrar clientes, pedidos, inventarios y actividades sin depender de registros dispersos.',
     category: 'aplicaciones-web',
     details: [
-      'Registro y seguimiento de clientes',
-      'Gestión de pedidos',
-      'Control básico de ventas',
-      'Registro de productos',
-      'Herramientas de inventario',
-      'Generadores de cotizaciones',
-      'Agendas y reservas sencillas',
-      'Paneles administrativos',
-      'Formularios digitales',
+      'Paneles para clientes, pedidos y seguimiento de servicios.',
+      'Registro de productos e inventario básico.',
+      'Agendas, reservas y formularios conectados.',
+      'Reportes y automatizaciones para procesos cotidianos.',
     ],
     examples: [
-      'Tienda: registrar productos, consultar existencias, controlar entradas y salidas',
-      'Emprendimiento: registrar pedidos, actualizar estado y consultar historial de clientes',
-      'Profesional independiente: registrar clientes, organizar citas y hacer seguimiento de servicios',
-      'Pequeño negocio: panel para consultar ventas, movimientos y reportes básicos',
+      'Un negocio que registra pedidos y consulta su estado.',
+      'Un profesional que organiza clientes, citas y servicios.',
+      'Una tienda que administra productos y existencias básicas.',
+      'Un equipo que necesita reunir tareas y reportes en un solo panel.',
     ],
     note:
-      'Acceso desde navegador, interfaz adaptada y posibilidad de ampliar funcionalidades según el proyecto.',
-  },
-  {
-    id: 'sistemas-personalizados',
-    name: 'Sistemas web personalizados y automatización',
-    icon: 'Sliders',
-    priceLabel: 'Cotización personalizada',
-    description:
-      'Soluciones para proyectos que requieren varias funcionalidades, procesos conectados o automatizaciones específicas.',
-    benefit:
-      'Procesos conectados, menos trabajo manual y flujos de información optimizados.',
-    category: 'sistemas-personalizados',
-    details: [
-      'Sistemas de gestión personalizados',
-      'Integración de diferentes módulos',
-      'Paneles administrativos',
-      'Automatización de procesos repetitivos',
-      'Generación automática de documentos y reportes',
-      'Formularios conectados a bases de datos',
-      'Integración de herramientas mediante servicios y APIs compatibles',
-      'Sistemas de seguimiento y control de actividades',
-    ],
-    examples: [
-      'Sistema que registra clientes, ventas y pedidos desde un mismo panel',
-      'Herramienta que genera cotizaciones y documentos automáticamente',
-      'Sistema de gestión de servicios que registra solicitudes, estados y clientes',
-      'Automatizaciones que reducen el trabajo manual y mejoran el flujo de información',
-    ],
-    note:
-      'No se ofrecen ERP empresariales, contabilidad tributaria, facturación electrónica SUNAT, pasarelas de pago, integraciones bancarias ni desarrollos de alta complejidad como servicios estándar.',
+      'El alcance se define por proyecto. No incluye ERP, contabilidad tributaria, facturación electrónica SUNAT ni integraciones bancarias.',
   },
 ];
 

@@ -68,10 +68,10 @@ export const metadata = {
   },
   icons: {
     icon: [
-      { url: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="%234F46E5"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-family="system-ui" font-size="20" font-weight="900" fill="white">W</text></svg>', type: 'image/svg+xml' },
+      { url: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="%23CCFF00"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-family="system-ui" font-size="20" font-weight="900" fill="%230A0A0A">W</text></svg>', type: 'image/svg+xml' },
     ],
     apple: [
-      { url: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="%234F46E5"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-family="system-ui" font-size="20" font-weight="900" fill="white">W</text></svg>', type: 'image/svg+xml' },
+      { url: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="%23CCFF00"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-family="system-ui" font-size="20" font-weight="900" fill="%230A0A0A">W</text></svg>', type: 'image/svg+xml' },
     ],
   },
 };

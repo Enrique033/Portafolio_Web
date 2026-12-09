@@ -3,61 +3,107 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: light;
+  color-scheme: dark;
+  --color-bg: #0a0a0a;
+  --color-surface: #11120f;
+  --color-text: #f4f4f0;
+  --color-muted: #a5a69e;
+  --color-accent: #ccff00;
+  --color-line: #2a2b25;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 body {
-  background-color: #fbfbfd;
-  color: #0f172a;
+  position: relative;
+  background-color: var(--color-bg);
+  color: var(--color-text);
   font-feature-settings: 'cv01', 'cv02', 'cv11';
 }
 
 ::selection {
-  background-color: #1e40af;
-  color: #ffffff;
+  background-color: var(--color-accent);
+  color: var(--color-bg);
 }
 
-/* Scrollbar limpio */
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f3f4f6;
+  background: var(--color-bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 8px;
-  border: 2px solid #f3f4f6;
+  background: #44463d;
+  border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: var(--color-accent);
 }
 
-/* Navbar translúcido */
 .glass-nav {
-  background: rgba(251, 251, 253, 0.85);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid #e4e7ec;
+  background: rgba(10, 10, 10, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(244, 244, 240, 0.1);
 }
 
-/* Utilidad texto equilibrado */
 .text-balance {
   text-wrap: balance;
 }
 
-/* Iconos unificados: trazo limpio, grosor consistente */
 .icon-unified {
   stroke-width: 1.75;
 }
 
-/* Respeto por usuarios con movimiento reducido */
+@layer utilities {
+  .bg-cobalt.text-white {
+    color: var(--color-bg);
+  }
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(244, 244, 240, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244, 244, 240, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at center, black 12%, transparent 76%);
+}
+
+.hero-orbit {
+  animation: hero-orbit 34s linear infinite;
+}
+
+.hero-marquee {
+  animation: hero-marquee 36s linear infinite;
+  will-change: transform;
+}
+
+@keyframes hero-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hero-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }

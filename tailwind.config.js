@@ -8,17 +8,17 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        ivory: '#FBFBFD',
-        paper: '#FFFFFF',
-        line: '#E4E7EC',
-        ink: '#0F172A',
-        slate: '#475569',
-        cobalt: '#1E40AF',
-        teal: '#0F766E',
+        ivory: '#0A0A0A',
+        paper: '#11120F',
+        line: '#2A2B25',
+        ink: '#F4F4F0',
+        slate: '#A5A69E',
+        cobalt: '#CCFF00',
+        teal: '#CCFF00',
       },
       boxShadow: {
-        soft: '0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 12px -4px rgba(15, 23, 42, 0.04)',
-        lift: '0 6px 16px -6px rgba(15, 23, 42, 0.08)',
+        soft: '0 10px 40px rgba(0, 0, 0, 0.24)',
+        lift: '0 20px 60px rgba(0, 0, 0, 0.36)',
       },
       fontFamily: {
         sans: ['var(--font-pjs)', 'Plus Jakarta Sans', 'var(--font-inter)', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
