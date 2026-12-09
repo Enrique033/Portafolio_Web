@@ -1,4 +1,59 @@
-﻿'use client';
+'use client';
+
+import { useState } from 'react';
+import { packages } from "@/data/portfolioData";
+import { solucionesDigitalesServices } from "@/data/portfolioData";
+import { soporteTIServices } from "@/data/portfolioData";
+import Icon from "@/components/shared/Icon";
+
+const TABS = [
+  { id: 'web', label: 'Desarrollo Web' },
+  { id: 'digital', label: 'Soluciones Digitales' },
+  { id: 'soporte', label: 'Soporte TI Remoto' },
+];
+
+export default function ServicesTabs({ onSelectService }) {
+  const [activeTab, setActiveTab] = useState('web');
+
+  const selectService = (service) => {
+    setActiveTab('web');
+    if (onSelectService) onSelectService(service);
+  };
+
+  return (
+    <section
+      id="servicios"
+      className="py-24 border-y border-border/20 bg-black/80"
+    >
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-14 flex items-center justify-between">
+          <div>
+            <h2 className="text-3xl font-extrabold tracking-tight text-ink">
+              Servicios
+            </h2>
+            <p className="mt-4 text-sm text-slate-300 leading-relaxed">
+              Elige la solución que tu negocio necesita.
+            </p>
+          </div>
+        </div>
+
+        {/* Pestañas */}
+        <div className="mb-8 flex items-center gap-1 border-b border-border/20 pb-6">
+          {TABS.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setActiveTab(tab.id)}
+              className={`-mb-px border-b-2 py-2 px-0 text-xs font-bold uppercase tracking-wider transition-colors ${
+                activeTab === tab.id
+                  ? 'border-cobalt text-cobalt'
+                  : 'border-transparent text-slate-300 hover:text-cobalt'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>'use client';
 
 import { useState } from 'react';
 import { packages } from '@/data/portfolioData';

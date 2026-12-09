@@ -1,4 +1,69 @@
-﻿import Image from 'next/image';
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
+import { portfolioProjects } from "@/data/portfolioData";
+
+export default function PortfolioShowcase() {
+  return (
+    <section
+      id="portafolio"
+      className="relative py-24 border-y border-border/20 bg-black/80"
+    >
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="relative mx-auto max-w-2xl text-center">
+          <h2 className="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl mb-4">
+            Proyectos reales
+          </h2>
+          <p className="text-sm text-slate-300 mb-6">
+            Demos navegables y listas para cotizar.
+          </p>
+        </div>
+
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-2 md:grid-cols-3">
+          {portfolioProjects.map((d) => (
+            <a
+              key={d.slug}
+              href={d.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Ver demo de ${d.name}`}
+              className="group rounded-md overflow-hidden hover:shadow-xl transition-all duration-300"
+            >
+              <div
+                className="relative aspect-[4/3] w-full bg-black/50 overflow-hidden group-hover:opacity-90 transition-opacity"
+              >
+                <Image
+                  src={d.image}
+                  alt={d.name}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 33vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div
+                  className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                >
+                  <span
+                    className="absolute left-3 top-3 rounded-md bg-cobalt/90 px-2.5 py-1 text-[10px] font-bold text-white shadow-md backdrop-blur"
+                  >
+                    {d.brand}
+                  </span>
+                  <div className="text-center">
+                    <h3 className="mt-2 text-base font-bold text-white">{d.name}</h3>
+                    <p className="mt-1 text-xs text-slate-300">{d.tagline}</p>
+                    <span
+                      className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-cobalt uppercase tracking-wider"
+                    >
+                      Ver demo
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
 import { portfolioProjects } from '@/data/portfolioData';
 
