@@ -77,9 +77,7 @@ export default function RootLayout({ children }) {
         <meta name="geo.placename" content="Lima" />
         <meta name="business.region" content="PE" />
       </head>
-      <body
-        className={`${inter.variable} font-sans bg-white text-slate-900 antialiased`}
-      >
+      <body className={`${inter.variable} font-sans bg-smoke text-ink antialiased`}>
         {children}
       </body>
     </html>

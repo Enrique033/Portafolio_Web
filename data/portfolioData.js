@@ -396,10 +396,10 @@ export const soporteTIServices = [
   },
   {
     id: 'asistencia-remota',
-    name: 'Asistencia remota para software',
+    name: 'Asistencia remota de software',
     icon: 'Settings2',
-    price: null,
-    priceLabel: 'Cotización previa',
+    price: 35,
+    priceLabel: 'Desde S/35',
     description:
       'Orientación y asistencia remota para resolver problemas de software en Windows: instalación de programas, errores de configuración y aplicaciones que no funcionan correctamente.',
     benefit:
