@@ -339,117 +339,173 @@ export const portfolioProjectsExtended = portfolioProjects;
 
 export const soporteTIServices = [
   {
-    id: 'formateo-windows',
-    name: 'Formateo e instalación de Windows',
-    icon: 'RefreshCw',
+    id: 'controladores',
+    name: 'Instalación de controladores',
+    icon: 'Cpu',
+    price: 40,
+    priceLabel: 'S/40',
     description:
-      'Instalación limpia de Windows, formateo de disco y configuración inicial para dejar tu computadora como nueva.',
+      'Asistencia para instalar, actualizar y configurar los controladores necesarios para el correcto funcionamiento de los dispositivos de tu equipo.',
     benefit:
-      'Equipo más rápido, libre de errores y listo para trabajar con los controladores actualizados.',
+      'Audio, video, red Wi-Fi, impresoras y otros dispositivos funcionando correctamente.',
+    details: [
+      'Controladores de audio',
+      'Controladores de video',
+      'Controladores de red y Wi-Fi',
+      'Controladores de impresoras',
+      'Otros dispositivos compatibles',
+    ],
+    note: 'Soluciona problemas de dispositivos no reconocidos o que no funcionan.',
   },
   {
-    id: 'optimizacion-pc',
-    name: 'Optimización de PC y laptops',
-    icon: 'Zap',
-    description:
-      'Limpieza de archivos temporales, desfragmentación, gestión de inicio y ajuste de rendimiento del sistema.',
-    benefit:
-      'Tu computadora recupera velocidad y responde más rápido en tareas diarias.',
-  },
-  {
-    id: 'instalacion-programas',
-    name: 'Instalación y configuración de programas',
+    id: 'microsoft-365',
+    name: 'Instalación de Microsoft 365',
     icon: 'Code2',
+    price: 50,
+    priceLabel: 'S/50',
     description:
-      'Instalación y configuración de software, aplicativos y herramientas según las necesidades de tu negocio o uso personal.',
+      'Instalación y configuración de las aplicaciones de Microsoft 365 utilizando tu cuenta y licencia legítima.',
     benefit:
-      'Tus programas instalados correctamente y configurados para funcionar sin contratiempos.',
+      'Word, Excel y PowerPoint instalados y activados para trabajar sin contratiempos.',
+    details: [
+      'Descarga desde fuentes oficiales',
+      'Instalación de las aplicaciones correspondientes',
+      'Inicio de sesión con tu cuenta',
+      'Comprobación de activación de la licencia',
+      'Verificación de Word, Excel y PowerPoint',
+    ],
+    note: 'La licencia o suscripción de Microsoft 365 no está incluida. El cliente debe disponer de una licencia válida.',
   },
   {
-    id: 'impresoras-perifericos',
-    name: 'Configuración de impresoras y periféricos',
-    icon: 'Printer',
+    id: 'activacion-windows',
+    name: 'Activación de Windows',
+    icon: 'Zap',
+    price: 45,
+    priceLabel: 'S/45',
     description:
-      'Instalación y configuración de impresoras, escáneres, teclados, ratones y otros dispositivos periféricos.',
+      'Diagnóstico del estado de activación de Windows y asistencia para completar la activación con una licencia válida.',
     benefit:
-      'Todos tus dispositivos conectados y listos para usarse de inmediato.',
+      'Windows activado correctamente, sin advertencias y con todas las funciones disponibles.',
+    details: [
+      'Revisión del estado de activación',
+      'Identificación de posibles inconvenientes',
+      'Verificación de edición de Windows',
+      'Asistencia con la activación mediante licencia legítima',
+    ],
+    note: 'No se ofrecen activadores ilegales, claves no autorizadas ni métodos para eludir licencias.',
   },
   {
-    id: 'diagnostico-mantenimiento',
-    name: 'Diagnóstico y mantenimiento informático',
-    icon: 'Wrench',
+    id: 'asistencia-remota',
+    name: 'Asistencia remota para software',
+    icon: 'Settings2',
+    price: null,
+    priceLabel: 'Cotización previa',
     description:
-      'Revisión completa de hardware y software, identificación de fallas y mantenimiento preventivo de equipos.',
+      'Orientación y asistencia remota para resolver problemas de software en Windows: instalación de programas, errores de configuración y aplicaciones que no funcionan correctamente.',
     benefit:
-      'Previene fallas futuras y alarga la vida útil de tus computadoras.',
-  },
-  {
-    id: 'redes-basicas',
-    name: 'Configuración básica de redes',
-    icon: 'Wifi',
-    description:
-      'Configuración de redes locales, routers, compartición de archivos y conexión a internet para hogares y oficinas pequeñas.',
-    benefit:
-      'Conectividad estable y segura entre todos tus dispositivos.',
+      'Recibe ayuda sin salir de casa ni llevar tu equipo a ningún lado.',
+    details: [
+      'Problemas al instalar o ejecutar programas',
+      'Errores de configuración de software',
+      'Aplicaciones que no funcionan correctamente',
+      'Problemas generales de software en Windows',
+      'Configuración básica de aplicaciones',
+    ],
+    note: 'Si el trabajo requiere tiempo adicional, se evalúa y cotiza previamente.',
   },
 ];
 
-// ───────────────────── Soluciones Digitales ─────────────────────
+// ───────────────────── Soluciones Tecnológicas ─────────────────────
 
 export const solucionesDigitalesServices = [
   {
-    id: 'inventario',
-    name: 'Sistema de control de inventario',
-    icon: 'Box',
-    description:
-      'Herramienta para registrar productos, controlar existencias y consultar movimientos de inventario de forma sencilla.',
-    benefit:
-      'Tienes visibilidad total de tu stock y evitas pérdidas por descontrol de mercadería.',
-  },
-  {
-    id: 'control-ventas',
-    name: 'Registro y control de ventas',
-    icon: 'ShoppingCart',
-    description:
-      'Solución para registrar operaciones de venta, consultar historial y mantener el control de los movimientos comerciales.',
-    benefit:
-      'Llevas un registro ordenado de cada venta y sabes cuánto vendes en tiempo real.',
-  },
-  {
-    id: 'gestion-clientes',
-    name: 'Gestión y seguimiento de clientes',
-    icon: 'Users',
-    description:
-      'Organiza la información de tus clientes, registra interacciones y facilita el seguimiento comercial para fidelizarlos.',
-    benefit:
-      'Mejor relación con tus clientes y más oportunidades de venta de seguimiento.',
-  },
-  {
-    id: 'automatizacion',
-    name: 'Automatización de tareas',
-    icon: 'Zap',
-    description:
-      'Digitalización y automatización de actividades repetitivas para reducir procesos manuales y ahorrar tiempo.',
-    benefit:
-      'Menos trabajo manual y más tiempo para enfocarte en hacer crecer tu negocio.',
-  },
-  {
-    id: 'indicadores-reportes',
-    name: 'Paneles de indicadores y reportes',
+    id: 'excel-sheets',
+    name: 'Excel y Google Sheets',
     icon: 'BarChart3',
+    priceLabel: 'Cotización personalizada',
     description:
-      'Herramientas visuales para consultar información relevante del negocio mediante indicadores, estadísticas y reportes.',
+      'Organiza y automatiza actividades de tu negocio sin necesidad de desarrollar un sistema web completo.',
     benefit:
-      'Tomas decisiones basadas en datos claros y actualizados de tu negocio.',
+      'Plantillas, control de inventario, ventas, gastos y reportes adaptados a tu forma de trabajar.',
+    category: 'excel-sheets',
+    details: [
+      'Plantillas personalizadas',
+      'Control de ingresos y gastos',
+      'Registro de ventas y pedidos',
+      'Control de inventarios',
+      'Registro y seguimiento de clientes',
+      'Calculadoras de precios, costos y ganancias',
+      'Reportes y dashboards',
+      'Automatización con fórmulas, validaciones y herramientas compatibles',
+      'Macros o Google Apps Script según requerimientos',
+    ],
+    examples: [
+      'Tienda que controla productos y existencias',
+      'Emprendedor que conoce sus ingresos y gastos',
+      'Negocio que registra pedidos y clientes',
+      'Persona que genera reportes automáticamente',
+    ],
+    note:
+      'No son sistemas multiusuario robustos: son archivos convencionales de Excel o Sheets.',
   },
   {
-    id: 'herramientas-personalizadas',
-    name: 'Herramientas digitales personalizadas',
-    icon: 'Sliders',
+    id: 'aplicaciones-web',
+    name: 'Aplicaciones web con interfaz',
+    icon: 'Globe',
+    priceLabel: 'Cotización personalizada',
     description:
-      'Desarrollo de pequeñas aplicaciones y herramientas adaptadas a las necesidades específicas de cada negocio.',
+      'Accede a tus herramientas desde un navegador y administra la información de tu negocio de forma más organizada.',
     benefit:
-      'Una solución hecha a la medida de tu operación, sin funciones que no usarás.',
+      'Información centralizada, interfaz adaptada a tu negocio y menos dependencia de registros manuales.',
+    category: 'aplicaciones-web',
+    details: [
+      'Registro y seguimiento de clientes',
+      'Gestión de pedidos',
+      'Control básico de ventas',
+      'Registro de productos',
+      'Herramientas de inventario',
+      'Generadores de cotizaciones',
+      'Agendas y reservas sencillas',
+      'Paneles administrativos',
+      'Formularios digitales',
+    ],
+    examples: [
+      'Tienda: registrar productos, consultar existencias, controlar entradas y salidas',
+      'Emprendimiento: registrar pedidos, actualizar estado y consultar historial de clientes',
+      'Profesional independiente: registrar clientes, organizar citas y hacer seguimiento de servicios',
+      'Pequeño negocio: panel para consultar ventas, movimientos y reportes básicos',
+    ],
+    note:
+      'Acceso desde navegador, interfaz adaptada y posibilidad de ampliar funcionalidades según el proyecto.',
+  },
+  {
+    id: 'sistemas-personalizados',
+    name: 'Sistemas web personalizados y automatización',
+    icon: 'Sliders',
+    priceLabel: 'Cotización personalizada',
+    description:
+      'Soluciones para proyectos que requieren varias funcionalidades, procesos conectados o automatizaciones específicas.',
+    benefit:
+      'Procesos conectados, menos trabajo manual y flujos de información optimizados.',
+    category: 'sistemas-personalizados',
+    details: [
+      'Sistemas de gestión personalizados',
+      'Integración de diferentes módulos',
+      'Paneles administrativos',
+      'Automatización de procesos repetitivos',
+      'Generación automática de documentos y reportes',
+      'Formularios conectados a bases de datos',
+      'Integración de herramientas mediante servicios y APIs compatibles',
+      'Sistemas de seguimiento y control de actividades',
+    ],
+    examples: [
+      'Sistema que registra clientes, ventas y pedidos desde un mismo panel',
+      'Herramienta que genera cotizaciones y documentos automáticamente',
+      'Sistema de gestión de servicios que registra solicitudes, estados y clientes',
+      'Automatizaciones que reducen el trabajo manual y mejoran el flujo de información',
+    ],
+    note:
+      'No se ofrecen ERP empresariales, contabilidad tributaria, facturación electrónica SUNAT, pasarelas de pago, integraciones bancarias ni desarrollos de alta complejidad como servicios estándar.',
   },
 ];
 
