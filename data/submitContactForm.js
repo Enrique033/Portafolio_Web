@@ -1,4 +1,4 @@
-const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xyejegee';
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mbgygrwp';
 
 export async function submitContactForm({ name, email, phone, service, message }) {
   const body = new FormData();

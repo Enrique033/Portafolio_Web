@@ -38,7 +38,7 @@ Copia `.env.example` a `.env.local` y ajusta:
 | `CONTACT_EMAIL` | Solo servidor | Destinatario del endpoint API heredado (`ventas@wenbya.online`). |
 | `RESEND_API_KEY` | Solo servidor | (Opcional) endpoint API heredado. El formulario del sitio usa Formspree. |
 
-El formulario envía los mensajes a `https://formspree.io/f/xyejegee`. Configura
+El formulario envía los mensajes a `https://formspree.io/f/mbgygrwp`. Configura
 `ventas@wenbya.online` como destinatario del formulario y verifica ese correo en
 Formspree. Si restringes los dominios permitidos, agrega `wenbya.online`.
 
