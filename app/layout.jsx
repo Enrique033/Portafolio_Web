@@ -15,7 +15,7 @@ const pjs = Plus_Jakarta_Sans({
 });
 
 // URL pública del sitio (configurable en Vercel; fallback de marca).
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://wenbya.com';
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://wenbya.online';
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),

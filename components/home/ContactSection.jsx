@@ -6,9 +6,8 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { Check, ChevronDown } from 'lucide-react';
-import {
-  getWhatsAppLink,
-} from '@/data/portfolioData';
+import { getWhatsAppLink } from '@/data/portfolioData';
+import { submitContactForm } from '@/data/submitContactForm';
 
 const SERVICE_OPTIONS = [
   { value: 'web-informativa', label: 'Web Informativa', category: 'Desarrollo web' },
@@ -137,22 +136,12 @@ export default function ContactSection({ initialService }) {
     setSent(false);
     setSendFailed(false);
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          type: 'contact',
-          ...form,
-          service:
-            SERVICE_OPTIONS.find((option) => option.value === form.service)?.label ||
-            'Consulta general',
-        }),
+      await submitContactForm({
+        ...form,
+        service:
+          SERVICE_OPTIONS.find((option) => option.value === form.service)?.label ||
+          'Consulta general',
       });
-
-      const result = await response.json();
-      if (!response.ok || !result.success) {
-        throw new Error(result.error || 'No se pudo enviar la solicitud.');
-      }
 
       setSent(true);
       reset({ service: form.service, name: '', phone: '', email: '', message: '' });

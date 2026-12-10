@@ -21,7 +21,7 @@ npm run dev          # http://localhost:3000
 | Script | Qué hace |
 | --- | --- |
 | `npm run dev` | Servidor de desarrollo |
-| `npm run build` | Build de producción para **Vercel / Node** (incluye `/api/contact`) |
+| `npm run build` | Build de producción para **Vercel / Node** (incluye la API heredada `/api/contact`) |
 | `npm run build:pages` | Export estático para **GitHub Pages** (carpeta `out/`, basePath `/Portafolio_Web`) |
 | `npm start` | Sirve el build de Vercel/Node en local |
 | `npm run lint` | Lint de Next.js |
@@ -32,14 +32,15 @@ Copia `.env.example` a `.env.local` y ajusta:
 
 | Variable | Ámbito | Descripción |
 | --- | --- | --- |
-| `NEXT_PUBLIC_WHATSAPP_PHONE` | Cliente + servidor | WhatsApp internacional sin `+` (ej. `966766495`). **La usan los botones del navegador**, por eso es `NEXT_PUBLIC_`. |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | Cliente + servidor | Correo mostrado en el sitio (`elvissebas39@gmail.com`). |
-| `NEXT_PUBLIC_SITE_URL` | Cliente + servidor | URL pública (metadata/Open Graph). |
-| `CONTACT_EMAIL` | Solo servidor | Destino de las notificaciones de `/api/contact` (`elvissebas39@gmail.com`). |
-| `RESEND_API_KEY` | Solo servidor | (Opcional) envío real de correos con Resend. |
+| `NEXT_PUBLIC_WHATSAPP_PHONE` | Cliente + servidor | WhatsApp internacional sin `+` (por defecto `51962694478`). **La usan los botones del navegador**, por eso es `NEXT_PUBLIC_`. |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Cliente + servidor | Correo mostrado en el sitio (`ventas@wenbya.online`). |
+| `NEXT_PUBLIC_SITE_URL` | Cliente + servidor | URL pública (metadata/Open Graph), `https://wenbya.online`. |
+| `CONTACT_EMAIL` | Solo servidor | Destinatario del endpoint API heredado (`ventas@wenbya.online`). |
+| `RESEND_API_KEY` | Solo servidor | (Opcional) endpoint API heredado. El formulario del sitio usa Formspree. |
 
-> Si no defines `NEXT_PUBLIC_WHATSAPP_PHONE`, los botones usan por defecto
-> `966766495` (+51 966 766 495). Defínela antes de publicar.
+El formulario envía los mensajes a `https://formspree.io/f/xyejegee`. Configura
+`ventas@wenbya.online` como destinatario del formulario y verifica ese correo en
+Formspree. Si restringes los dominios permitidos, agrega `wenbya.online`.
 
 ## Despliegue
 
@@ -48,8 +49,8 @@ Copia `.env.example` a `.env.local` y ajusta:
 1. En [vercel.com/new](https://vercel.com/new) importa el repositorio `Enrique033/Portafolio_Web`.
 2. Framework: **Next.js** (detectado automáticamente) · Build: `npm run build` · Output: `.next`.
 3. En *Settings → Environment Variables* agrega `NEXT_PUBLIC_WHATSAPP_PHONE`,
-   `NEXT_PUBLIC_CONTACT_EMAIL` y `NEXT_PUBLIC_SITE_URL`.
-4. Deploy. El endpoint `/api/contact` funciona en este destino (no en GitHub Pages).
+   `NEXT_PUBLIC_CONTACT_EMAIL` y `NEXT_PUBLIC_SITE_URL` con los valores de `.env.example`.
+4. Deploy. El formulario usa Formspree tanto en este destino como en export estático.
 
 ### GitHub Pages (sitio estático)
 
@@ -62,11 +63,9 @@ Notas de este destino:
 
 - `output: 'export'` + `basePath`/`assetPrefix` `/Portafolio_Web` + imágenes sin optimizar
   (todo se activa con `npm run build:pages`, no afecta al build de Vercel).
-- No hay `/api/contact`: si el envío del formulario falla, el sitio ofrece continuar
-  por WhatsApp con el resumen ya redactado.
-- Opcional: define la variable de repositorio `NEXT_PUBLIC_WHATSAPP_PHONE`
-  (*Settings → Secrets and variables → Actions → Variables*) para que el export use
-  tu número real.
+- El formulario envía directamente a Formspree, por lo que funciona en el export estático.
+- Las variables del workflow permiten sobreescribir el número, el correo mostrado y
+  la URL pública cuando sea necesario.
 
 ## Estructura
 

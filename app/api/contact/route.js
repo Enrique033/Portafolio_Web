@@ -87,7 +87,7 @@ export async function POST(request) {
     );
   }
 
-  const to = process.env.CONTACT_EMAIL || 'elvissebas39@gmail.com';
+  const to = process.env.CONTACT_EMAIL || 'ventas@wenbya.online';
 
   const payload = {
     to,

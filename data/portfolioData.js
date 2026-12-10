@@ -11,18 +11,18 @@ export const AGENCY_TAGLINE = 'Diseño y desarrollo de páginas web';
 // Nota: `data/portfolioData.js` se importa también desde componentes de cliente,
 // por eso solo se leen variables NEXT_PUBLIC_* (se incrustan en el build).
 // El servidor usa CONTACT_EMAIL / RESEND_API_KEY en app/api/contact/route.js.
-export const WHATSAPP_PHONE = process.env.NEXT_PUBLIC_WHATSAPP_PHONE || '966766495';
-export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'elvissebas39@gmail.com';
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://wenbya.com';
+export const WHATSAPP_PHONE = process.env.NEXT_PUBLIC_WHATSAPP_PHONE || '51962694478';
+export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'ventas@wenbya.online';
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://wenbya.online';
 
-/** Número en formato legible para Perú: +51 966 766 495 */
-export const WHATSAPP_DISPLAY = '+51 966 766 495';
+/** Número en formato legible para Perú: +51 962 694 478 */
+export const WHATSAPP_DISPLAY = '+51 962 694 478';
 
 /** Normaliza el número a formato wa.me (solo dígitos, con código país 51). */
 export function normalizeWhatsAppPhone(raw) {
   const digits = String(raw || '').replace(/\D/g, '');
-  if (!digits) return '966766495';
-  // Si viene el celular local de 9 dígitos (ej. 923099781), se antepone el 51 de Perú.
+  if (!digits) return '51962694478';
+  // Si viene un celular local de 9 dígitos, se antepone el código de Perú.
   if (digits.length === 9) return '51' + digits;
   // Si viene con 00 o + antepuesto, se limpia.
   if (digits.startsWith('0051') && digits.length > 12) return digits.slice(2);

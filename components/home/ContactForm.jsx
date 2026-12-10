@@ -1,8 +1,9 @@
 ﻿'use client';
 
 import { useEffect, useState } from 'react';
-import { AlertTriangle, Check, CheckCircle2, ExternalLink, MessageCircle, Send } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, MessageCircle, Send } from 'lucide-react';
 import { getWhatsAppLink } from '@/data/portfolioData';
+import { submitContactForm } from '@/data/submitContactForm';
 
 const SERVICE_OPTIONS = [
   { value: 'soporte-ti', label: 'Soporte TI' },
@@ -35,24 +36,17 @@ export default function ContactForm({ accent }) {
     setSending(true);
     setSendFailed(false);
     try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          type: 'contact',
-          name: form.name,
-          email: form.email,
-          phone: form.phone,
-          service: serviceLabel,
-          message: form.message,
-        }),
+      await submitContactForm({
+        name: form.name,
+        email: form.email,
+        phone: form.phone,
+        service: serviceLabel,
+        message: form.message,
       });
-      if (!res.ok) throw new Error('Backend no disponible');
-      const data = await res.json();
-      if (!data.success) throw new Error('Respuesta inválida del servidor');
       setSent(true);
       setTimeout(() => setSent(false), 5000);
-    } catch {
+    } catch (error) {
+      console.error('Error al enviar el formulario de contacto:', error);
       setSendFailed(true);
     } finally {
       setSending(false);
@@ -188,6 +182,12 @@ ${form.message || '—'}`;
             <MessageCircle className="h-4 w-4" /> WhatsApp directo
           </a>
         </div>
+        {sendFailed && (
+          <p role="alert" className="flex items-center gap-2 text-sm text-red-600">
+            <AlertTriangle className="h-4 w-4 shrink-0" />
+            No se pudo enviar. Inténtalo nuevamente o escríbenos por WhatsApp.
+          </p>
+        )}
       </form>
     </div>
   );
