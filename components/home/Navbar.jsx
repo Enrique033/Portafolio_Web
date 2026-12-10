@@ -94,12 +94,12 @@ export default function Navbar() {
           aria-label="WENBYA, ir al inicio"
         >
           <Image
-            src="/brand/wenbya-logo.png"
+            src="/brand/wenbya-logo-navidad.png"
             alt=""
-            width={736}
-            height={152}
+            width={732}
+            height={285}
             priority
-            className="h-7 w-[8.5rem] object-contain sm:h-8 sm:w-[9.5rem]"
+            className="h-10 w-[9.5rem] object-contain sm:w-[10rem]"
           />
         </Link>
 

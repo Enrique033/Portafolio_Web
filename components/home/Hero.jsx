@@ -39,9 +39,12 @@ export default function Hero() {
             transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
             className="relative z-10"
           >
-            <p className="mb-8 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.28em] text-slate sm:text-xs">
+            <p className="mb-8 flex flex-wrap items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.28em] text-slate sm:text-xs">
               <span className="h-px w-8 bg-cobalt" />
               Estudio digital independiente · Lima, Perú
+              <span className="rounded-full border border-red-400/30 px-2.5 py-1 text-[8px] tracking-[0.16em] text-red-200 sm:text-[9px]">
+                Edición navideña
+              </span>
             </p>
 
             <h1 className="max-w-5xl text-balance text-[clamp(3.4rem,8vw,7.6rem)] font-extrabold leading-[0.91] tracking-[-0.075em] text-ink">
@@ -86,20 +89,52 @@ export default function Hero() {
               : { initial: { opacity: 0, scale: 0.96 }, animate: { opacity: 1, scale: 1 } })}
             transition={{ duration: 1, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
             className="relative mx-auto aspect-square w-full max-w-[35rem]"
-            aria-label="Composición abstracta de WENBYA: diseño, estrategia y desarrollo"
+            aria-label="Composición de WENBYA con un árbol navideño iluminado"
             role="img"
           >
             <div className="absolute inset-[8%] rounded-full border border-white/10" />
             <div className="absolute inset-[18%] rounded-full border border-white/10" />
             <div className="hero-orbit absolute inset-[4%] rounded-full border border-dashed border-cobalt/25" />
 
-            <div className="absolute inset-[17%] overflow-hidden rounded-full bg-[radial-gradient(circle_at_34%_28%,rgba(204,255,0,0.42),transparent_30%),radial-gradient(circle_at_64%_66%,rgba(204,255,0,0.14),transparent_42%),linear-gradient(145deg,#191b14,#090a08_70%)] shadow-[0_0_100px_rgba(204,255,0,0.08)]">
+            <div className="absolute inset-[17%] overflow-hidden rounded-full bg-[radial-gradient(circle_at_34%_28%,rgba(204,255,0,0.3),transparent_30%),radial-gradient(circle_at_72%_68%,rgba(220,38,38,0.16),transparent_38%),linear-gradient(145deg,#191b14,#090a08_70%)] shadow-[0_0_100px_rgba(204,255,0,0.08)]">
               <div className="hero-grid absolute inset-0 opacity-60" />
               <div className="absolute -left-[15%] top-[46%] h-px w-[130%] rotate-[-28deg] bg-cobalt/50" />
               <div className="absolute left-[49%] top-[-15%] h-[130%] w-px rotate-[28deg] bg-white/10" />
-              <span className="absolute left-[15%] top-[13%] text-[clamp(4rem,10vw,8rem)] font-extrabold leading-none tracking-[-0.12em] text-white/[0.08]">
-                W.
-              </span>
+              <div className="absolute left-1/2 top-1/2 h-[66%] w-[48%] -translate-x-1/2 -translate-y-1/2">
+                <svg
+                  viewBox="0 0 180 190"
+                  className="h-full w-full overflow-visible"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="m90 8 5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1 5-11Z"
+                    fill="#FDE68A"
+                    className="holiday-tree-star"
+                  />
+                  <path
+                    d="m90 28-28 39h18L48 105h25l-36 44h106l-36-44h25L100 67h18L90 28Z"
+                    fill="#14532D"
+                  />
+                  <path
+                    d="m90 42-19 27h17L62 101h21l-27 36h68l-27-36h21L85 69h17L90 42Z"
+                    fill="#166534"
+                  />
+                  <path d="M82 149h16v23H82z" fill="#79502B" />
+                  <path
+                    d="M69 70c9 8 29 8 39 0M59 104c12 9 49 9 62 0M48 137c16 9 68 9 84 0"
+                    stroke="#FDE68A"
+                    strokeOpacity=".78"
+                    strokeWidth="2"
+                  />
+                  <circle cx="70" cy="75" r="3.5" fill="#F87171" className="holiday-tree-light" style={{ animationDelay: '0s' }} />
+                  <circle cx="108" cy="80" r="3.5" fill="#FDE047" className="holiday-tree-light" style={{ animationDelay: '.6s' }} />
+                  <circle cx="65" cy="108" r="3.5" fill="#67E8F9" className="holiday-tree-light" style={{ animationDelay: '1.2s' }} />
+                  <circle cx="116" cy="111" r="3.5" fill="#F87171" className="holiday-tree-light" style={{ animationDelay: '.3s' }} />
+                  <circle cx="53" cy="140" r="3.5" fill="#FDE047" className="holiday-tree-light" style={{ animationDelay: '.9s' }} />
+                  <circle cx="127" cy="140" r="3.5" fill="#67E8F9" className="holiday-tree-light" style={{ animationDelay: '1.5s' }} />
+                </svg>
+              </div>
               <span className="absolute bottom-[13%] right-[12%] font-mono text-[10px] uppercase tracking-[0.28em] text-cobalt/80">
                 Build with intent
               </span>

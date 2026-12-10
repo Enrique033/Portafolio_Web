@@ -86,11 +86,11 @@ export default function SiteFooter() {
         <div className="flex flex-col gap-5 pt-7 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <Image
-              src="/brand/wenbya-logo.png"
+              src="/brand/wenbya-logo-navidad.png"
               alt={AGENCY_NAME}
-              width={736}
-              height={152}
-              className="h-auto w-full max-w-[24rem]"
+              width={732}
+              height={285}
+              className="h-auto w-full max-w-[20rem]"
             />
             <p className="mt-4 text-[9px] uppercase tracking-[0.16em] text-slate">
               © {YEAR} {AGENCY_NAME} · Lima, Perú

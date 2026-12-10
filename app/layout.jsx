@@ -81,6 +81,7 @@ export default function RootLayout({ children }) {
         <meta name="business.region" content="PE" />
       </head>
       <body className={`${pjs.variable} ${inter.variable} font-sans bg-ivory text-ink antialiased`}>
+        <div className="holiday-snow" aria-hidden="true" />
         {children}
       </body>
     </html>
