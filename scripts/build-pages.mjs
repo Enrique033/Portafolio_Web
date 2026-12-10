@@ -15,7 +15,9 @@ import path from 'node:path';
 import process from 'node:process';
 
 const root = process.cwd();
-const basePath = process.env.PAGES_BASE_PATH || '/Portafolio_Web';
+const configuredBasePath = process.env.PAGES_BASE_PATH;
+const basePath =
+  configuredBasePath === '/' ? '' : configuredBasePath ?? '/Portafolio_Web';
 
 if (existsSync(path.join(root, 'out'))) {
   rmSync(path.join(root, 'out'), { recursive: true, force: true });

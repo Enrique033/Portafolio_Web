@@ -22,7 +22,7 @@ npm run dev          # http://localhost:3000
 | --- | --- |
 | `npm run dev` | Servidor de desarrollo |
 | `npm run build` | Build de producción para **Vercel / Node** (incluye la API heredada `/api/contact`) |
-| `npm run build:pages` | Export estático para **GitHub Pages** (carpeta `out/`, basePath `/Portafolio_Web`) |
+| `npm run build:pages` | Export estático para **GitHub Pages** (carpeta `out/`, basePath configurable) |
 | `npm start` | Sirve el build de Vercel/Node en local |
 | `npm run lint` | Lint de Next.js |
 
@@ -55,17 +55,21 @@ Formspree. Si restringes los dominios permitidos, agrega `wenbya.online`.
 ### GitHub Pages (sitio estático)
 
 El workflow `.github/workflows/deploy-pages.yml` publica en
-<https://enrique033.github.io/Portafolio_Web/> en cada push a `main`.
+<https://wenbya.online/> en cada push a `main`.
 
 En *Settings → Pages* deja **Source: GitHub Actions** (el workflow estático genera `out/`).
 
 Notas de este destino:
 
-- `output: 'export'` + `basePath`/`assetPrefix` `/Portafolio_Web` + imágenes sin optimizar
-  (todo se activa con `npm run build:pages`, no afecta al build de Vercel).
+- `output: 'export'` + `basePath`/`assetPrefix` vacíos para servir desde el dominio raíz,
+  con imágenes sin optimizar (no afecta al build de Vercel).
 - El formulario envía directamente a Formspree, por lo que funciona en el export estático.
 - Las variables del workflow permiten sobreescribir el número, el correo mostrado y
   la URL pública cuando sea necesario.
+- En GitHub, configura `wenbya.online` en *Settings → Pages*. En Hostinger, apunta el
+  dominio raíz (`@`) a las IP de GitHub Pages: `185.199.108.153`, `185.199.109.153`,
+  `185.199.110.153` y `185.199.111.153`. Opcionalmente, configura `www` como CNAME a
+  `Enrique033.github.io`.
 
 ## Estructura
 

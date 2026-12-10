@@ -40,7 +40,7 @@ jobs:
       - name: Build estático (next export)
         run: npm run build:pages
         env:
-          PAGES_BASE_PATH: /Portafolio_Web
+          PAGES_BASE_PATH: /
           NEXT_PUBLIC_WHATSAPP_PHONE: ${{ vars.NEXT_PUBLIC_WHATSAPP_PHONE || '51962694478' }}
           NEXT_PUBLIC_CONTACT_EMAIL: ${{ vars.NEXT_PUBLIC_CONTACT_EMAIL || 'ventas@wenbya.online' }}
           NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://wenbya.online' }}

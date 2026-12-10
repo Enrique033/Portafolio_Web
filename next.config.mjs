@@ -6,7 +6,9 @@
 //     → output:'export', basePath '/Portafolio_Web', imágenes sin optimizar y
 //       sin redirects/headers (no soportados en export estático).
 const isPages = process.env.NEXT_PUBLIC_GITHUB_PAGES === 'true' || process.env.GITHUB_PAGES === 'true';
-const pagesBasePath = process.env.PAGES_BASE_PATH || '/Portafolio_Web';
+const configuredPagesBasePath = process.env.PAGES_BASE_PATH;
+const pagesBasePath =
+  configuredPagesBasePath === '/' ? '' : configuredPagesBasePath ?? '/Portafolio_Web';
 
 /** Configuración específica del export estático (GitHub Pages). */
 const pagesConfig = {
