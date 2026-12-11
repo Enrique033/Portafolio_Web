@@ -100,16 +100,18 @@ export default function SiteFooter() {
             <div className="flex items-center gap-2">
               <a
                 href={`tel:+${getWhatsAppNumber()}`}
-                aria-label="Llamar a WENBYA"
+                aria-label="Llamar al número de WhatsApp de WENBYA"
                 title="Llamar a WENBYA"
                 className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-ink transition-colors hover:border-cobalt hover:text-cobalt focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" />
               </a>
               <a
-                href={`mailto:${CONTACT_EMAIL}`}
-                aria-label="Enviar correo a WENBYA"
-                title="Enviar correo a WENBYA"
+                href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONTACT_EMAIL)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Redactar un correo a WENBYA en Gmail"
+                title="Gmail"
                 className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-ink transition-colors hover:border-cobalt hover:text-cobalt focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt"
               >
                 <Mail className="h-4 w-4" aria-hidden="true" />
