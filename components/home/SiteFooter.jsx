@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowUpRight, Mail, Phone } from 'lucide-react';
+import { ArrowUpRight, Facebook, Mail, Phone } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/shared/WhatsAppFloating';
 import {
   AGENCY_NAME,
@@ -123,6 +123,16 @@ export default function SiteFooter() {
                 className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-ink transition-colors hover:border-cobalt hover:text-cobalt focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt"
               >
                 <WhatsAppIcon />
+              </a>
+              <a
+                href="https://www.facebook.com/profile.php?id=61597204420927"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visitar WENBYA en Facebook"
+                title="Facebook"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-ink transition-colors hover:border-cobalt hover:text-cobalt focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt"
+              >
+                <Facebook className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
             <Link href="#inicio" className="inline-flex items-center gap-1 text-ink transition-colors hover:text-cobalt">

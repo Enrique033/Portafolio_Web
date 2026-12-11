@@ -30,7 +30,50 @@ export default function Hero() {
       >
         <div className="hero-grid absolute inset-0 opacity-70" />
         <div className="absolute -left-48 top-20 h-[30rem] w-[30rem] rounded-full bg-cobalt/10 blur-[130px]" />
+        <div className="absolute -right-48 top-24 h-[26rem] w-[26rem] rounded-full bg-red-500/[0.07] blur-[120px]" />
       </div>
+
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1440 72"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute left-0 top-0 h-14 w-full opacity-80 sm:h-[4.5rem]"
+      >
+        <path
+          d="M0 4 C240 4 240 60 480 60 S720 4 960 4 1200 60 1440 60"
+          fill="none"
+          stroke="#166534"
+          strokeWidth="3"
+        />
+        <path
+          d="M0 4 C240 4 240 60 480 60 S720 4 960 4 1200 60 1440 60"
+          fill="none"
+          stroke="#4ade80"
+          strokeOpacity=".3"
+          strokeWidth="1"
+        />
+        {[
+          [80, 8, '#F87171'],
+          [230, 25, '#FDE047'],
+          [390, 52, '#67E8F9'],
+          [550, 52, '#F87171'],
+          [710, 25, '#FDE047'],
+          [870, 8, '#67E8F9'],
+          [1030, 25, '#F87171'],
+          [1190, 52, '#FDE047'],
+          [1360, 57, '#67E8F9'],
+        ].map(([cx, cy, color], index) => (
+          <circle
+            key={cx}
+            cx={cx}
+            cy={cy + 7}
+            r="4"
+            fill={color}
+            className="holiday-garland-light"
+            style={{ animationDelay: `${index * 0.2}s` }}
+          />
+        ))}
+      </svg>
 
       <div className="mx-auto max-w-[90rem] px-5 pb-12 pt-16 sm:px-8 sm:pt-24 lg:px-14 lg:pt-28">
         <div className="grid items-center gap-8 lg:min-h-[590px] lg:grid-cols-[1.12fr_0.88fr] lg:gap-4">

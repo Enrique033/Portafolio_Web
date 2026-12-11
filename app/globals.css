@@ -99,6 +99,14 @@ body {
   transform-box: fill-box;
   transform-origin: center;
   animation: holiday-twinkle 1.8s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.65));
+}
+
+.holiday-garland-light {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: holiday-twinkle 1.4s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.7));
 }
 
 .holiday-tree-star {
@@ -144,6 +152,10 @@ body {
   }
 
   .holiday-tree-light {
+    animation: none;
+  }
+
+  .holiday-garland-light {
     animation: none;
   }
 
