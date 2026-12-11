@@ -138,12 +138,13 @@ export default function Hero() {
 
             <div className="absolute inset-[17%] overflow-hidden rounded-full bg-[radial-gradient(circle_at_34%_28%,rgba(204,255,0,0.3),transparent_30%),radial-gradient(circle_at_72%_68%,rgba(220,38,38,0.16),transparent_38%),linear-gradient(145deg,#191b14,#090a08_70%)] shadow-[0_0_100px_rgba(204,255,0,0.08)]">
               <div className="hero-grid absolute inset-0 opacity-60" />
+              <div className="absolute left-1/2 top-[48%] h-[68%] w-[66%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-400/20 blur-[3.5rem]" />
               <div className="absolute -left-[15%] top-[46%] h-px w-[130%] rotate-[-28deg] bg-cobalt/50" />
               <div className="absolute left-[49%] top-[-15%] h-[130%] w-px rotate-[28deg] bg-white/10" />
-              <div className="absolute left-1/2 top-1/2 h-[66%] w-[48%] -translate-x-1/2 -translate-y-1/2">
+              <div className="absolute left-1/2 top-[48%] h-[76%] w-[64%] -translate-x-1/2 -translate-y-1/2">
                 <svg
                   viewBox="0 0 180 190"
-                  className="h-full w-full overflow-visible"
+                  className="h-full w-full overflow-visible drop-shadow-[0_8px_12px_rgba(0,0,0,0.45)]"
                   fill="none"
                   aria-hidden="true"
                 >
@@ -222,6 +223,9 @@ export default function Hero() {
                   <circle cx="92" cy="145" r="2" fill="#FDE68A" className="holiday-tree-light" style={{ animationDelay: '1.5s' }} />
                 </svg>
               </div>
+              <p className="absolute bottom-[7%] left-1/2 z-10 -translate-x-1/2 whitespace-nowrap font-serif text-base font-semibold italic tracking-wide text-amber-100 drop-shadow-[0_0_12px_rgba(253,230,138,0.8)] sm:text-lg">
+                ¡Feliz Navidad!
+              </p>
             </div>
 
             <div className="absolute left-[5%] top-[17%] max-w-40 border-l border-cobalt pl-3">
