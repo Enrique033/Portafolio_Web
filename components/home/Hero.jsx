@@ -147,37 +147,81 @@ export default function Hero() {
                   fill="none"
                   aria-hidden="true"
                 >
+                  <defs>
+                    <linearGradient id="holiday-tree-canopy" x1="42" y1="70" x2="138" y2="140">
+                      <stop stopColor="#2F855A" />
+                      <stop offset=".48" stopColor="#166534" />
+                      <stop offset="1" stopColor="#052E24" />
+                    </linearGradient>
+                    <linearGradient id="holiday-tree-highlight" x1="56" y1="48" x2="93" y2="145">
+                      <stop stopColor="#86EFAC" stopOpacity=".55" />
+                      <stop offset="1" stopColor="#86EFAC" stopOpacity="0" />
+                    </linearGradient>
+                    <linearGradient id="holiday-tree-trunk" x1="82" y1="149" x2="99" y2="172">
+                      <stop stopColor="#A66A3F" />
+                      <stop offset="1" stopColor="#51301F" />
+                    </linearGradient>
+                    <radialGradient id="holiday-ornament-red" cx="30%" cy="25%" r="80%">
+                      <stop stopColor="#FECACA" />
+                      <stop offset=".45" stopColor="#EF4444" />
+                      <stop offset="1" stopColor="#991B1B" />
+                    </radialGradient>
+                    <radialGradient id="holiday-ornament-gold" cx="30%" cy="25%" r="80%">
+                      <stop stopColor="#FEF3C7" />
+                      <stop offset=".45" stopColor="#FBBF24" />
+                      <stop offset="1" stopColor="#B45309" />
+                    </radialGradient>
+                    <radialGradient id="holiday-ornament-blue" cx="30%" cy="25%" r="80%">
+                      <stop stopColor="#CFFAFE" />
+                      <stop offset=".45" stopColor="#22D3EE" />
+                      <stop offset="1" stopColor="#0E7490" />
+                    </radialGradient>
+                  </defs>
+                  <ellipse cx="90" cy="169" rx="33" ry="4" fill="#020617" fillOpacity=".42" />
                   <path
                     d="m90 8 5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1 5-11Z"
                     fill="#FDE68A"
                     className="holiday-tree-star"
                   />
                   <path
-                    d="m90 28-28 39h18L48 105h25l-36 44h106l-36-44h25L100 67h18L90 28Z"
-                    fill="#14532D"
+                    d="M90 25C82 38 77 48 63 61c5 2 11 3 17 1-10 11-18 20-29 34 7 3 15 3 22 0-11 12-19 22-31 36 9 3 19 2 28-1-7 8-13 15-21 23 21 8 61 8 82 0-8-8-14-15-21-23 9 3 19 4 28 1-12-14-20-24-31-36 7 3 15 3 22 0-11-14-19-23-29-34 6 2 12 1 17-1-14-13-19-23-27-36Z"
+                    fill="url(#holiday-tree-canopy)"
                   />
                   <path
-                    d="m90 42-19 27h17L62 101h21l-27 36h68l-27-36h21L85 69h17L90 42Z"
-                    fill="#166534"
+                    d="M89 32c-8 13-14 22-24 29 5 2 9 2 13 1-9 11-16 20-25 32 6 2 11 2 16 0-9 12-17 22-26 34 7 2 13 1 19-1-6 7-11 13-17 19 12 4 23 6 34 6V32Z"
+                    fill="url(#holiday-tree-highlight)"
                   />
-                  <path d="M82 149h16v23H82z" fill="#79502B" />
                   <path
-                    d="M69 70c9 8 29 8 39 0M59 104c12 9 49 9 62 0M48 137c16 9 68 9 84 0"
-                    stroke="#FDE68A"
-                    strokeOpacity=".78"
+                    d="M90 34c-6 11-13 21-24 29m14 4C72 79 63 87 55 96m18 4c-9 12-17 21-26 31m23 4c-5 7-10 13-16 19"
+                    stroke="#A7F3D0"
+                    strokeOpacity=".42"
                     strokeWidth="2"
+                    strokeLinecap="round"
                   />
-                  <circle cx="70" cy="75" r="3.5" fill="#F87171" className="holiday-tree-light" style={{ animationDelay: '0s' }} />
-                  <circle cx="108" cy="80" r="3.5" fill="#FDE047" className="holiday-tree-light" style={{ animationDelay: '.6s' }} />
-                  <circle cx="65" cy="108" r="3.5" fill="#67E8F9" className="holiday-tree-light" style={{ animationDelay: '1.2s' }} />
-                  <circle cx="116" cy="111" r="3.5" fill="#F87171" className="holiday-tree-light" style={{ animationDelay: '.3s' }} />
-                  <circle cx="53" cy="140" r="3.5" fill="#FDE047" className="holiday-tree-light" style={{ animationDelay: '.9s' }} />
-                  <circle cx="127" cy="140" r="3.5" fill="#67E8F9" className="holiday-tree-light" style={{ animationDelay: '1.5s' }} />
+                  <path d="M82 151h16v21H82z" fill="url(#holiday-tree-trunk)" />
+                  <path
+                    d="M69 68c11 9 31 10 42 0M57 98c18 11 48 11 66 0M47 132c24 13 62 13 86 0"
+                    stroke="#FDE68A"
+                    strokeOpacity=".82"
+                    strokeWidth="1.7"
+                    strokeLinecap="round"
+                  />
+                  <circle cx="70" cy="72" r="4.3" fill="url(#holiday-ornament-red)" className="holiday-tree-light" style={{ animationDelay: '0s' }} />
+                  <circle cx="103" cy="74" r="3.8" fill="url(#holiday-ornament-gold)" className="holiday-tree-light" style={{ animationDelay: '.5s' }} />
+                  <circle cx="85" cy="91" r="4.2" fill="url(#holiday-ornament-blue)" className="holiday-tree-light" style={{ animationDelay: '1s' }} />
+                  <circle cx="63" cy="105" r="4.1" fill="url(#holiday-ornament-gold)" className="holiday-tree-light" style={{ animationDelay: '.3s' }} />
+                  <circle cx="112" cy="108" r="4.4" fill="url(#holiday-ornament-red)" className="holiday-tree-light" style={{ animationDelay: '.8s' }} />
+                  <circle cx="82" cy="119" r="4" fill="url(#holiday-ornament-red)" className="holiday-tree-light" style={{ animationDelay: '1.2s' }} />
+                  <circle cx="58" cy="137" r="4.3" fill="url(#holiday-ornament-blue)" className="holiday-tree-light" style={{ animationDelay: '.6s' }} />
+                  <circle cx="105" cy="137" r="4.2" fill="url(#holiday-ornament-gold)" className="holiday-tree-light" style={{ animationDelay: '1.4s' }} />
+                  <circle cx="125" cy="134" r="3.7" fill="url(#holiday-ornament-red)" className="holiday-tree-light" style={{ animationDelay: '.2s' }} />
+                  <circle cx="80" cy="55" r="2" fill="#FDE68A" className="holiday-tree-light" style={{ animationDelay: '.7s' }} />
+                  <circle cx="105" cy="91" r="2" fill="#FDE68A" className="holiday-tree-light" style={{ animationDelay: '1.1s' }} />
+                  <circle cx="73" cy="125" r="2" fill="#FDE68A" className="holiday-tree-light" style={{ animationDelay: '.4s' }} />
+                  <circle cx="116" cy="121" r="2" fill="#FDE68A" className="holiday-tree-light" style={{ animationDelay: '.9s' }} />
+                  <circle cx="92" cy="145" r="2" fill="#FDE68A" className="holiday-tree-light" style={{ animationDelay: '1.5s' }} />
                 </svg>
               </div>
-              <span className="absolute bottom-[13%] right-[12%] font-mono text-[10px] uppercase tracking-[0.28em] text-cobalt/80">
-                Build with intent
-              </span>
             </div>
 
             <div className="absolute left-[5%] top-[17%] max-w-40 border-l border-cobalt pl-3">
