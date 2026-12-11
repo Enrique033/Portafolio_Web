@@ -29,8 +29,6 @@ export default function Hero() {
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
       >
         <div className="hero-grid absolute inset-0 opacity-70" />
-        <div className="absolute -left-48 top-20 h-[30rem] w-[30rem] rounded-full bg-cobalt/10 blur-[130px]" />
-        <div className="absolute -right-48 top-24 h-[26rem] w-[26rem] rounded-full bg-red-500/[0.07] blur-[120px]" />
       </div>
 
       <svg
