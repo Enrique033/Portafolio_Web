@@ -138,7 +138,10 @@ export default function Hero() {
 
             <div className="absolute inset-[17%] overflow-hidden rounded-full bg-[radial-gradient(circle_at_34%_28%,rgba(204,255,0,0.3),transparent_30%),radial-gradient(circle_at_72%_68%,rgba(220,38,38,0.16),transparent_38%),linear-gradient(145deg,#191b14,#090a08_70%)] shadow-[0_0_100px_rgba(204,255,0,0.08)]">
               <div className="hero-grid absolute inset-0 opacity-60" />
-              <div className="absolute left-1/2 top-[48%] h-[68%] w-[66%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-400/20 blur-[3.5rem]" />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_48%,rgba(74,222,128,0.14),transparent_58%)]"
+              />
               <div className="absolute -left-[15%] top-[46%] h-px w-[130%] rotate-[-28deg] bg-cobalt/50" />
               <div className="absolute left-[49%] top-[-15%] h-[130%] w-px rotate-[28deg] bg-white/10" />
               <div className="absolute left-1/2 top-[48%] h-[76%] w-[64%] -translate-x-1/2 -translate-y-1/2">
