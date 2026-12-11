@@ -85,9 +85,6 @@ export default function Hero() {
             <p className="mb-8 flex flex-wrap items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.28em] text-slate sm:text-xs">
               <span className="h-px w-8 bg-cobalt" />
               Estudio digital independiente · Lima, Perú
-              <span className="rounded-full border border-red-400/30 px-2.5 py-1 text-[8px] tracking-[0.16em] text-red-200 sm:text-[9px]">
-                Edición navideña
-              </span>
             </p>
 
             <h1 className="max-w-5xl text-balance text-[clamp(3.4rem,8vw,7.6rem)] font-extrabold leading-[0.91] tracking-[-0.075em] text-ink">
