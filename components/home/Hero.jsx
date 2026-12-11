@@ -136,12 +136,8 @@ export default function Hero() {
             <div className="absolute inset-[18%] rounded-full border border-white/10" />
             <div className="hero-orbit absolute inset-[4%] rounded-full border border-dashed border-cobalt/25" />
 
-            <div className="absolute inset-[17%] overflow-hidden rounded-full bg-[radial-gradient(circle_at_34%_28%,rgba(204,255,0,0.3),transparent_30%),radial-gradient(circle_at_72%_68%,rgba(220,38,38,0.16),transparent_38%),linear-gradient(145deg,#191b14,#090a08_70%)] shadow-[0_0_100px_rgba(204,255,0,0.08)]">
+            <div className="absolute inset-[17%] overflow-hidden rounded-full bg-[linear-gradient(145deg,#191b14,#090a08_70%)]">
               <div className="hero-grid absolute inset-0 opacity-60" />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_48%,rgba(74,222,128,0.14),transparent_58%)]"
-              />
               <div className="absolute -left-[15%] top-[46%] h-px w-[130%] rotate-[-28deg] bg-cobalt/50" />
               <div className="absolute left-[49%] top-[-15%] h-[130%] w-px rotate-[28deg] bg-white/10" />
               <div className="absolute left-1/2 top-[48%] h-[76%] w-[64%] -translate-x-1/2 -translate-y-1/2">
@@ -188,6 +184,7 @@ export default function Hero() {
                     className="holiday-tree-star"
                   />
                   <path
+                    className="holiday-tree-canopy"
                     d="M90 25C82 38 77 48 63 61c5 2 11 3 17 1-10 11-18 20-29 34 7 3 15 3 22 0-11 12-19 22-31 36 9 3 19 2 28-1-7 8-13 15-21 23 21 8 61 8 82 0-8-8-14-15-21-23 9 3 19 4 28 1-12-14-20-24-31-36 7 3 15 3 22 0-11-14-19-23-29-34 6 2 12 1 17-1-14-13-19-23-27-36Z"
                     fill="url(#holiday-tree-canopy)"
                   />

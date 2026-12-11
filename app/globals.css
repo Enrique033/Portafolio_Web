@@ -114,6 +114,12 @@ body {
   filter: drop-shadow(0 0 6px rgba(253, 230, 138, 0.8));
 }
 
+.holiday-tree-canopy {
+  filter:
+    drop-shadow(0 0 7px rgba(74, 222, 128, 0.42))
+    drop-shadow(0 0 16px rgba(34, 197, 94, 0.2));
+}
+
 @keyframes hero-orbit {
   to {
     transform: rotate(360deg);
